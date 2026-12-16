@@ -42,6 +42,11 @@ Predict whether a booking will be cancelled (is_canceled) and serve the model in
 │       ├── models/marts/
 │       ├── tests/
 │       └── VERI_SOZLUGU.md  # data dictionaries
+├── model/
+│   ├── train.py              # model training and comparison
+│   ├── iptal_modeli.joblib   # selected model
+│   ├── sonuclar.csv          # comparison table
+│   └── tahminler.csv         # validation and test probabilities
 ├── dashboard/                # dashboard screenshots and dbt lineage graph
 ├── requirements.txt
 └── README.md
@@ -103,6 +108,25 @@ The Looker Studio report has four pages: General Overview, Weather and Cancellat
 * Total Bookings: **119,208**
 * Overall Cancellation Rate: **37.1%** (City Hotel 41.8%, Resort Hotel 27.8%)
 * Average Daily Rate: **101.93 EUR**
+
+---
+
+## Model Training (Part 2)
+
+```bash
+pip install -r requirements.txt
+python model/train.py
+```
+
+The script reads `mart_model_features.csv` (86,970 non-duplicate bookings, 19 inputs) and compares two algorithms with a baseline that always predicts "not cancelled". Data is split 60% training, 20% validation, 20% test. The model is selected on validation ROC-AUC; the test set is not used for selection.
+
+| Model (test set, threshold 0.5) | Accuracy | Precision | Recall | F1 | ROC-AUC |
+| --- | --- | --- | --- | --- | --- |
+| Baseline (never cancelled) | 0.727 | 0.000 | 0.000 | 0.000 | 0.500 |
+| Logistic regression | 0.775 | 0.689 | 0.323 | 0.440 | 0.767 |
+| **Gradient boosting (selected)** | 0.798 | 0.695 | 0.464 | 0.556 | 0.812 |
+
+When trained on arrivals before April 2017 and tested on later arrivals, gradient boosting reaches a ROC-AUC of 0.761, so performance on future bookings is expected to be lower than in the random split.
 
 ---
 
