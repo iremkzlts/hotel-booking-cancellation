@@ -548,7 +548,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 
 ### Model çıktıları
 
-`model/train.py` ve `model/tune.py` bu dosyaları `model/` klasörüne yazar.
+`model/train.py`, `model/tune.py` ve `model/evaluate.py` bu dosyaları `model/` klasörüne yazar.
 
 | Dosya | Bir satır = | İçerik |
 |---|---|---|
@@ -557,6 +557,10 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | `capraz_dogrulama.csv` | Bir model | 5 katlı çapraz doğrulama: ROC-AUC ortalaması ve standart sapması |
 | `ayar_denemeleri.csv` | Bir ayar bileşimi | 10 denemenin ayarları ve ROC-AUC değerleri |
 | `degisken_onemi.csv` | Bir model girdisi | Sütun karıştırılınca ROC-AUC'deki düşüş. Büyükse sütun daha etkilidir |
+| `esik_tablosu.csv` | Bir karar eşiği (0,10-0,90) | Doğrulama verisinde her eşiğin ölçümleri |
+| `degerlendirme.csv` | Bir grup + eşik | Testin tamamı, otel bazında ve zaman testindeki sonuçlar |
+| `kalibrasyon.csv` | Bir olasılık aralığı | Ortalama tahmin ve gerçekleşen iptal oranı |
+| `esik.json` | - | Seçilen karar eşiği |
 | `iptal_modeli.joblib` | - | Eğitilmiş model (ön işleme dahil) |
 
 **`tahminler.csv` sütunları**
@@ -567,6 +571,15 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | `kume` | `dogrulama` veya `test` |
 | `gercek` | Gerçek sonuç: 1 = iptal, 0 = iptal değil |
 | `olasilik` | Modelin verdiği iptal olasılığı (0-1) |
+
+**`esik_tablosu.csv` ve `degerlendirme.csv` ek sütunları**
+
+| Sütun | Açıklama |
+|---|---|
+| `yakalanan_iptal` | İptal denen ve gerçekten iptal olan rezervasyon |
+| `kacan_iptal` | İptal denmeyen ama iptal olan rezervasyon |
+| `yanlis_alarm` | İptal denen ama iptal olmayan rezervasyon |
+| `dogru_kalan` | İptal denmeyen ve iptal olmayan rezervasyon |
 
 **`sonuclar.csv` sütunları** (karar eşiği 0,5)
 
@@ -599,6 +612,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | Mart katmanı | Elif Uyar |
 | Model tablosu (`mart_model_features`) | Esma Gül Polat |
 | Model eğitimi ve çıktıları | Elif Uyar |
+| Model değerlendirme ve model kartı | Zehra Aktaş |
 
 - **Python:** Veri işleme ve birleştirme.
 - **SQL:** Veri dönüştürme ve sorgulama.
