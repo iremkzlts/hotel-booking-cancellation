@@ -52,13 +52,13 @@ Predict whether a booking will be cancelled (is_canceled) and serve the model in
 
 ## dbt Project
 
-The project has 12 models and 71 data tests (all passing).
+The project has 13 models and 98 data tests (all passing).
 
 | Layer | Models |
 | --- | --- |
 | **Staging** | `stg_hotel_bookings`, `stg_weather`, `stg_eurocontrol` |
 | **Intermediate** | `int_hotel_bookings_flagged` (marks exact duplicate rows with `is_duplicate`) |
-| **Marts** | `dim_date`, `fct_bookings`, `mart_monthly_cancellations`, `mart_weather_cancellations`, `mart_flight_delay_cancellations`, `mart_airport_delays`, `mart_yearly_delays`, `mart_airport_monthly_delay` |
+| **Marts** | `dim_date`, `fct_bookings`, `mart_monthly_cancellations`, `mart_weather_cancellations`, `mart_flight_delay_cancellations`, `mart_airport_delays`, `mart_yearly_delays`, `mart_airport_monthly_delay`, `mart_model_features` (Part 2 model input) |
 
 ### Key Cleaning Decisions:
 
@@ -94,7 +94,7 @@ The data quality checks behind the dbt cleaning decisions (missing values, dupli
 
 ## Dashboard
 
-The Looker Studio report has three pages: General Overview, Weather and Cancellation, and Airport Delay Analysis. Screenshots are in the `dashboard/` folder and are shown in the dbt README.
+The Looker Studio report has four pages: General Overview, Weather and Cancellation, Airport Delay Analysis, and Booking Characteristics. Screenshots are in the `dashboard/` folder and are shown in the dbt README.
 
 ---
 

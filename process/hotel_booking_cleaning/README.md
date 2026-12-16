@@ -28,6 +28,7 @@ Kaggle "Hotel Booking Demand" verisini temizleyen, hava durumu ve havalimanı ge
 | marts | `mart_airport_delays` | Havalimanı gecikme özeti |
 | marts | `mart_yearly_delays` | Yıllık gecikme özeti |
 | marts | `mart_airport_monthly_delay` | Havalimanı gecikmelerinin aylık özeti |
+| marts | `mart_model_features` | Bölüm 2 iptal tahmin modelinin eğitim tablosu |
 
 Staging, intermediate ve mart katmanları ayrı klasörlerdedir: `models/staging`, `models/intermediate`, `models/marts`.
 
@@ -66,7 +67,7 @@ Satır sayısı: 119.390 ham satırdan 1 negatif fiyatlı, 180 misafirsiz ve 1 u
 
 ## Testler
 
-`dbt test` ile çalışır, projede toplam **71 test** vardır ve hepsi geçer. Otel verisi için başlıca testler: `booking_id` benzersiz ve dolu, `hotel` iki değerden biri, `is_canceled` 0 veya 1 ve dolu, `arrival_date` dolu, negatif fiyat yok, misafirsiz rezervasyon yok. Hava durumu, Eurocontrol ve mart modellerinin testleri kendi şema dosyalarındadır. Ham veri kaynakları `models/staging/_sources.yml` içinde tanımlıdır ve kaynak düzeyinde 11 test içerir. 
+`dbt test` ile çalışır, projede toplam **98 test** vardır ve hepsi geçer. Otel verisi için başlıca testler: `booking_id` benzersiz ve dolu, `hotel` iki değerden biri, `is_canceled` 0 veya 1 ve dolu, `arrival_date` dolu, negatif fiyat yok, misafirsiz rezervasyon yok. Hava durumu, Eurocontrol ve mart modellerinin testleri kendi şema dosyalarındadır. Ham veri kaynakları `models/staging/_sources.yml` içinde tanımlıdır ve kaynak düzeyinde 11 test içerir. 
 
 ## Belgeler
 
