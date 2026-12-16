@@ -342,13 +342,13 @@ Sütun adları kaynak verideki biçimiyle (büyük harf) korunmuştur.
 | Kaynak modeller | `int_hotel_bookings_flagged`, `stg_weather`, `stg_eurocontrol` |
 | Birleştirme anahtarı | Otel + varış tarihi (`hotel`, `arrival_date`) |
 | Tarih aralığı | 2015-07-01 ile 2017-08-31 (793 gün) |
-| Testler | `_marts.yml`, `_marts_ozet.yml`, `_marts_ucus.yml` ve `tests/` klasöründeki 2 özel test |
+| Testler | `_marts.yml`, `_marts_ozet.yml`, `_marts_ucus.yml`, `_marts_model.yml` ve `tests/` klasöründeki 3 özel test |
 
 ### Tablolar
 
 | Tablo | Bir satır = | Satır sayısı | Ne için |
 |---|---|---|---|
-| `fct_bookings` | Bir rezervasyon | 119.208 | Ana tablo. Dashboard detayları ve Bölüm 2 modeli |
+| `fct_bookings` | Bir rezervasyon | 119.208 | Ana tablo. Dashboard detayları ve `mart_model_features` |
 | `dim_date` | Bir takvim günü | 793 | Dashboard tarih filtreleri |
 | `mart_monthly_cancellations` | Otel + ay + kopya işareti | 104 | KPI kartları ve aylık trend |
 | `mart_weather_cancellations` | Otel + yağış + sıcaklık aralığı + kopya işareti | 28 | Hava durumu analizi |
@@ -356,6 +356,7 @@ Sütun adları kaynak verideki biçimiyle (büyük harf) korunmuştur.
 | `mart_airport_delays` | Bir havalimanı | 2 | Havalimanı gecikme özeti |
 | `mart_airport_monthly_delay` | Havalimanı + ay | 52 (2 havalimanı × 26 ay) | Aylık havalimanı gecikme trendi |
 | `mart_yearly_delays` | Bir yıl | 3 | Yıllık gecikme özeti |
+| `mart_model_features` | Kopya olmayan bir rezervasyon | 86.970 | Bölüm 2 modelinin eğitim tablosu ([bölüm 6](#6-bölüm-2-model-için-notlar)) |
 
 ### fct_bookings
 
@@ -510,10 +511,46 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 
 ## 6. Bölüm 2 (model) için notlar
 
-- **Hedef değişken:** `is_canceled`
-- **Kullanılmamalı:** `reservation_status`, `reservation_status_date` (veri sızıntısı, sonucu doğrudan söylüyor).
-- **Zamanlama:** Hava ve uçuş sütunları rezervasyon anında bilinmez. Modelde kullanılırsa bu sınırlılık model kartında belirtilmeli.
-- **Kopyalar:** Kopya satırlar eğitim ve test setine ayrı ayrı düşerse doğruluk olduğundan yüksek çıkabilir. `is_duplicate` ile kopyalı ve kopyasız iki sürüm karşılaştırılmalı.
+### Model tablosu (mart_model_features)
+
+| Madde | Değer |
+|---|---|
+| Bir satır | Kopya olmayan bir rezervasyon |
+| Satır sayısı | 86.970 |
+| Hedef değişken | `is_canceled` (iptal oranı %27,3) |
+| Model girdisi | 19 sütun |
+| Girdi olmayan sütunlar | `booking_id` (kimlik), `arrival_date` (zamana göre eğitim/test ayırma) |
+| CSV çıktısı | `data/processed/marts/mart_model_features.csv` |
+
+**Seçim kuralı:** Model, rezervasyon yapıldığı anda tahmin üretecek. Bu yüzden sadece o anda bilindiği kabul edilen sütunlar alındı.
+
+| Grup | Sütunlar |
+|---|---|
+| Otel ve konaklama | `hotel`, `arrival_month`, `lead_time`, `stays_in_weekend_nights`, `stays_in_week_nights` |
+| Misafir | `adults`, `children`, `babies`, `is_repeated_guest`, `previous_cancellations`, `previous_bookings_not_canceled` |
+| Rezervasyon şekli | `meal`, `market_segment`, `distribution_channel`, `customer_type`, `deposit_type`, `reserved_room_type`, `total_of_special_requests` |
+| Fiyat | `adr` |
+
+### Modele alınmayan sütunlar
+
+| Sütun | Neden |
+|---|---|
+| `reservation_status`, `reservation_status_date` | Sonucu doğrudan söyler (veri sızıntısı) |
+| `realized_revenue`, `lost_revenue` | `is_canceled` kullanılarak hesaplanır (veri sızıntısı) |
+| `assigned_room_type`, `is_room_changed` | Verilen oda genellikle girişe yakın kesinleşir |
+| `required_car_parking_spaces` | Otopark isteyen 7.306 kopyasız rezervasyonun hiçbiri iptal değil. Bilginin girişte kaydedilmiş olabileceğini düşündürür |
+| `booking_changes`, `days_in_waiting_list` | Rezervasyondan sonra oluşur |
+| `country` | Ülke bilgisi girişte güncellenmiş olabilir. Ayrıca kişiyi milliyetine göre değerlendirmek etik açıdan sakıncalıdır |
+| `agent`, `company` | Çok sayıda kimlik kodu ve boş değer içerir (`company` %94 boş) |
+| `total_nights`, `total_guests`, `booking_revenue` | Alınan sütunlardan hesaplanır, tekrar bilgi taşır |
+| Hava durumu ve havalimanı sütunları | Varış gününe aittir, rezervasyon anında bilinmez. Dashboard'da kullanılır |
+
+### Bilinen sınırlılıklar
+
+- Veri setinde her alanın ne zaman kaydedildiği yazmıyor. `adr` ve `total_of_special_requests` rezervasyondan sonra değişmiş olabilir.
+- **Kopyalar:** Aynı satır hem eğitime hem teste düşmesin diye kopya işaretli 32.238 satır alınmadı. Bunların bir kısmı gerçek ayrı rezervasyonlar (ör. grup) olabilir.
+- `deposit_type = 'Non Refund'` olan 1.016 rezervasyonun %94,6'sı iptal. Bu beklenmedik bir durumdur, model yorumlanırken belirtilmelidir.
+- İptal oranı yıllara göre artıyor (2015: %20,0, 2016: %26,3, 2017: %31,8). Bu yüzden model zamana göre ayrılmış test verisiyle de denenmelidir.
 
 ---
 

@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: mart_model_features
+    description: >
+      Iptal tahmin modelinin egitim tablosu (Bolum 2). Her satir kopya olmayan bir rezervasyon.
+      Sadece rezervasyon aninda bilindigi kabul edilen sutunlari icerir.
+      booking_id ve arrival_date model girdisi degildir.
+    columns:
+      - name: booking_id
+        description: Rezervasyon kimligi. Model girdisi degildir.
+        data_tests:
+          - not_null
+          - unique
+      - name: arrival_date
+        description: Varis tarihi. Model girdisi degildir, zamana gore egitim/test ayirmak icindir.
+        data_tests:
+          - not_null
+      - name: is_canceled
+        description: Hedef degisken. 1 = iptal edildi, 0 = edilmedi.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: hotel
+        description: Otel tipi.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Resort Hotel', 'City Hotel']
+      - name: arrival_month
+        description: Varis ayi (1-12).
+        data_tests:
+          - not_null
+      - name: lead_time
+        description: Rezervasyon ile varis arasindaki gun sayisi.
+        data_tests:
+          - not_null
+      - name: stays_in_weekend_nights
+        description: Hafta sonu gece sayisi.
+        data_tests:
+          - not_null
+      - name: stays_in_week_nights
+        description: Hafta ici gece sayisi.
+        data_tests:
+          - not_null
+      - name: adults
+        description: Yetiskin sayisi.
+        data_tests:
+          - not_null
+      - name: children
+        description: Cocuk sayisi.
+        data_tests:
+          - not_null
+      - name: babies
+        description: Bebek sayisi.
+        data_tests:
+          - not_null
+      - name: is_repeated_guest
+        description: Daha once konaklamis misafir ise 1.
+        data_tests:
+          - not_null
+      - name: previous_cancellations
+        description: Misafirin onceki iptal sayisi.
+        data_tests:
+          - not_null
+      - name: previous_bookings_not_canceled
+        description: Misafirin iptal etmedigi onceki rezervasyon sayisi.
+        data_tests:
+          - not_null
+      - name: meal
+        description: Yemek paketi.
+        data_tests:
+          - not_null
+      - name: market_segment
+        description: Pazar segmenti.
+        data_tests:
+          - not_null
+      - name: distribution_channel
+        description: Dagitim kanali.
+        data_tests:
+          - not_null
+      - name: customer_type
+        description: Musteri tipi.
+        data_tests:
+          - not_null
+      - name: deposit_type
+        description: Depozito tipi.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['No Deposit', 'Non Refund', 'Refundable']
+      - name: reserved_room_type
+        description: Rezerve edilen oda tipi (kodlanmis).
+        data_tests:
+          - not_null
+      - name: total_of_special_requests
+        description: Ozel istek sayisi.
+        data_tests:
+          - not_null
+      - name: adr
+        description: Ortalama gunluk fiyat (EUR).
+        data_tests:
+          - not_null
