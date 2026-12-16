@@ -11,6 +11,7 @@ Bu belge projedeki tüm veri kaynaklarını ve dbt modellerini tek yerde açıkl
 5. [Mart tabloları](#5-mart-tabloları)
 6. [Bölüm 2 (model) için notlar](#6-bölüm-2-model-için-notlar)
 7. [Hazırlayanlar ve kullanılan teknolojiler](#7-hazırlayanlar-ve-kullanılan-teknolojiler)
+8. [Kaynakça](#8-kaynakça)
 
 ---
 
@@ -545,12 +546,46 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | `total_nights`, `total_guests`, `booking_revenue` | Alınan sütunlardan hesaplanır, tekrar bilgi taşır |
 | Hava durumu ve havalimanı sütunları | Varış gününe aittir, rezervasyon anında bilinmez. Dashboard'da kullanılır |
 
+### Model çıktıları
+
+`model/train.py` ve `model/tune.py` bu dosyaları `model/` klasörüne yazar.
+
+| Dosya | Bir satır = | İçerik |
+|---|---|---|
+| `sonuclar.csv` | Model + veri kümesi | Üç algoritma ve referansın karşılaştırması |
+| `tahminler.csv` | Bir rezervasyon (34.788 satır) | Seçilen modelin doğrulama ve test olasılıkları |
+| `capraz_dogrulama.csv` | Bir model | 5 katlı çapraz doğrulama: ROC-AUC ortalaması ve standart sapması |
+| `ayar_denemeleri.csv` | Bir ayar bileşimi | 10 denemenin ayarları ve ROC-AUC değerleri |
+| `degisken_onemi.csv` | Bir model girdisi | Sütun karıştırılınca ROC-AUC'deki düşüş. Büyükse sütun daha etkilidir |
+| `iptal_modeli.joblib` | - | Eğitilmiş model (ön işleme dahil) |
+
+**`tahminler.csv` sütunları**
+
+| Sütun | Açıklama |
+|---|---|
+| `booking_id` | Rezervasyon kimliği (`mart_model_features` ile aynı) |
+| `kume` | `dogrulama` veya `test` |
+| `gercek` | Gerçek sonuç: 1 = iptal, 0 = iptal değil |
+| `olasilik` | Modelin verdiği iptal olasılığı (0-1) |
+
+**`sonuclar.csv` sütunları** (karar eşiği 0,5)
+
+| Sütun | Açıklama |
+|---|---|
+| `model` | Model adı |
+| `kume` | `dogrulama` (model seçimi), `test` (son sınav) veya `zaman testi` (Nisan 2017 öncesiyle eğitim, sonrasıyla sınama) |
+| `dogruluk` | Doğru tahminlerin oranı (accuracy) |
+| `kesinlik` | İptal denenlerin ne kadarı gerçekten iptal (precision) |
+| `duyarlilik` | Gerçek iptallerin ne kadarı yakalandı (recall) |
+| `f1` | Kesinlik ve duyarlılığın dengeli ortalaması |
+| `roc_auc` | İptalleri iptal olmayanlardan ayırma gücü (0,5 = rastgele, 1 = kusursuz) |
+
 ### Bilinen sınırlılıklar
 
 - Veri setinde her alanın ne zaman kaydedildiği yazmıyor. `adr` ve `total_of_special_requests` rezervasyondan sonra değişmiş olabilir.
 - **Kopyalar:** Aynı satır hem eğitime hem teste düşmesin diye kopya işaretli 32.238 satır alınmadı. Bunların bir kısmı gerçek ayrı rezervasyonlar (ör. grup) olabilir.
 - `deposit_type = 'Non Refund'` olan 1.016 rezervasyonun %94,6'sı iptal. Bu beklenmedik bir durumdur, model yorumlanırken belirtilmelidir.
-- İptal oranı yıllara göre artıyor (2015: %20,0, 2016: %26,3, 2017: %31,8). Bu yüzden model zamana göre ayrılmış test verisiyle de denenmelidir.
+- İptal oranı yıllara göre artıyor (2015: %20,0, 2016: %26,3, 2017: %31,8). Bu yüzden model zamana göre ayrılmış test verisiyle de denendi. Seçilen modelin ROC-AUC değeri rastgele testte 0,818, zaman testinde 0,754.
 
 ---
 
@@ -562,10 +597,21 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | Hava durumu verisi | Zehra Aktaş |
 | Havalimanı gecikme verisi | İrem Kızıltaş |
 | Mart katmanı | Elif Uyar |
+| Model tablosu (`mart_model_features`) | Esma Gül Polat |
+| Model eğitimi ve çıktıları | Elif Uyar |
 
 - **Python:** Veri işleme ve birleştirme.
 - **SQL:** Veri dönüştürme ve sorgulama.
 - **dbt:** Veri modellerinin oluşturulması, belgelenmesi ve test edilmesi.
 - **DuckDB:** Veri tabanı yönetimi ve sorgulama.
 - **Git ve GitHub:** Sürüm kontrolü ve ekip çalışması.
+- **scikit-learn:** Tahmin modelinin eğitilmesi ve ölçülmesi.
 - **Looker Studio:** Verilerin görselleştirilmesi ve dashboard hazırlanması.
+
+---
+
+## 8. Kaynakça
+
+- **Otel rezervasyonları:** Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief*, 22, 41-49. https://doi.org/10.1016/j.dib.2018.11.126. Dosya Kaggle'dan indirildi: https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+- **Hava durumu:** Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/ZENODO.7970649. Veri CC BY 4.0 lisanslıdır: https://open-meteo.com/en/docs/historical-weather-api
+- **Havalimanı gecikmeleri:** EUROCONTROL, Airport Arrival ATFM Delay Dataset. https://www.ansperformance.eu/reference/dataset/airport-arrival-atfm-delay/
