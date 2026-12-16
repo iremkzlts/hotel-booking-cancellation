@@ -1,10 +1,16 @@
 model,kume,dogruluk,kesinlik,duyarlilik,f1,roc_auc
 Referans (hep iptal degil),dogrulama,0.727,0.0,0.0,0.0,0.5
 Lojistik regresyon,dogrulama,0.78,0.7,0.339,0.456,0.768
+Random forest,dogrulama,0.799,0.713,0.444,0.547,0.82
 Gradient boosting,dogrulama,0.799,0.698,0.466,0.559,0.814
+Gradient boosting (ayarli),dogrulama,0.801,0.697,0.482,0.57,0.822
 Referans (hep iptal degil),test,0.727,0.0,0.0,0.0,0.5
 Lojistik regresyon,test,0.775,0.689,0.323,0.44,0.767
+Random forest,test,0.8,0.715,0.445,0.549,0.816
 Gradient boosting,test,0.798,0.695,0.464,0.556,0.812
+Gradient boosting (ayarli),test,0.799,0.694,0.473,0.563,0.818
 Referans (hep iptal degil),zaman testi,0.656,0.0,0.0,0.0,0.5
 Lojistik regresyon,zaman testi,0.724,0.654,0.417,0.509,0.748
+Random forest,zaman testi,0.723,0.655,0.411,0.505,0.76
 Gradient boosting,zaman testi,0.724,0.655,0.416,0.509,0.761
+Gradient boosting (ayarli),zaman testi,0.724,0.65,0.427,0.515,0.754

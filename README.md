@@ -44,9 +44,13 @@ Predict whether a booking will be cancelled (is_canceled) and serve the model in
 │       └── VERI_SOZLUGU.md  # data dictionaries
 ├── model/
 │   ├── train.py              # model training and comparison
+│   ├── tune.py               # hyperparameter search
 │   ├── iptal_modeli.joblib   # selected model
 │   ├── sonuclar.csv          # comparison table
-│   └── tahminler.csv         # validation and test probabilities
+│   ├── tahminler.csv         # validation and test probabilities
+│   ├── ayar_denemeleri.csv   # tuning trials
+│   ├── capraz_dogrulama.csv  # 5-fold cross-validation results
+│   └── degisken_onemi.*      # feature importance (table and chart)
 ├── dashboard/                # dashboard screenshots and dbt lineage graph
 ├── requirements.txt
 └── README.md
@@ -118,15 +122,23 @@ pip install -r requirements.txt
 python model/train.py
 ```
 
-The script reads `mart_model_features.csv` (86,970 non-duplicate bookings, 19 inputs) and compares two algorithms with a baseline that always predicts "not cancelled". Data is split 60% training, 20% validation, 20% test. The model is selected on validation ROC-AUC; the test set is not used for selection.
+The script reads `mart_model_features.csv` (86,970 non-duplicate bookings, 19 inputs) and compares three algorithms with a baseline that always predicts "not cancelled". Data is split 60% training, 20% validation, 20% test. The model is selected on validation ROC-AUC; the test set is not used for selection.
 
 | Model (test set, threshold 0.5) | Accuracy | Precision | Recall | F1 | ROC-AUC |
 | --- | --- | --- | --- | --- | --- |
 | Baseline (never cancelled) | 0.727 | 0.000 | 0.000 | 0.000 | 0.500 |
 | Logistic regression | 0.775 | 0.689 | 0.323 | 0.440 | 0.767 |
-| **Gradient boosting (selected)** | 0.798 | 0.695 | 0.464 | 0.556 | 0.812 |
+| Random forest | 0.800 | 0.715 | 0.445 | 0.549 | 0.816 |
+| Gradient boosting (default) | 0.798 | 0.695 | 0.464 | 0.556 | 0.812 |
+| **Gradient boosting (tuned, selected)** | 0.799 | 0.694 | 0.473 | 0.563 | 0.818 |
 
-When trained on arrivals before April 2017 and tested on later arrivals, gradient boosting reaches a ROC-AUC of 0.761, so performance on future bookings is expected to be lower than in the random split.
+* **Tuning:** `model/tune.py` tries 10 random settings with 3-fold cross-validation on the training data only. The best settings are written into `train.py`.
+* **Cross-validation:** the selected model scores a ROC-AUC of 0.822 ± 0.006 over 5 folds of the training data.
+* **Time check:** trained on arrivals before April 2017 and tested on later arrivals, the selected model reaches 0.754 (default gradient boosting 0.761, random forest 0.760). Performance on future bookings is expected to be lower than in the random split, and the gain from tuning does not carry over to this check.
+
+![Feature importance](model/degisken_onemi.png)
+
+The chart shows how much ROC-AUC drops on the validation set when a column is shuffled. It shows association with the prediction, not cause.
 
 ---
 
