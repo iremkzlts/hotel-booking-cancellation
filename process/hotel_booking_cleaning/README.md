@@ -105,7 +105,7 @@ dbt ile üretilen mart tabloları (`data/processed/marts/`) CSV olarak Looker St
 Rapor dört sayfadan oluşur. Sayfalarda **hotel**, **tarih aralığı** ve **is_duplicate** filtreleri bulunur.
 
 1. **Genel Özet:** toplam rezervasyon (119.208), iptal oranı (%37,1) ve ortalama günlük fiyat (101,93 €) kartları; aylara göre iptal oranı çizgi grafiği; otel bazında iptal oranı ve kaybedilen gelir (€, varsayılan para birimi) çubuk grafikleri. Rakamlar dbt sorgularıyla doğrulanmıştır.
-2. **Hava Durumu:** varış günü sıcaklık bandına (15 °C altı, 15-20, 20-25, 25 °C ve üstü) ve yağışlı/kuru güne göre iptal oranı, otel bazında. Yağışlı ve kuru günler arasındaki fark küçüktür (City Hotel %42,0 ve %40,7; Resort Hotel %27,7 ve %28,2).
+2. **Hava Durumu:** varış günü sıcaklık bandına (15 °C altı, 15-20, 20-25, 25 °C ve üstü) ve yağışlı/kuru güne göre iptal oranı, otel bazında. Yağışlı ve kuru günler arasındaki fark küçüktür (City Hotel: yağışlı %40,7, kuru %42,0; Resort Hotel: yağışlı %28,2, kuru %27,7).
 3. **Havalimanı Gecikmesi:** gecikme kaydı olan ve olmayan günlerde otel bazında iptal oranı, havalimanı bazında uçuş başına ortalama varış gecikmesi (dakika) ve aylık ortalama günlük toplam gecikme (dakika). Faro (LPFR) verisi seyrek olduğu için yorumlarken dikkatli olunmalıdır.
 4. **Rezervasyon Özellikleri:** toplam rezervasyon, iptal oranı, kayıp gelir (16.721.837 €) ve ortalama rezervasyon süresi (104,1 gün) kartları; rezervasyonların son durumunu gösteren halka grafik (konakladı %62,9, iptal etti %36,1, gelmedi %1,0); pazar segmentine göre rezervasyon, iptal, iptal oranı (ısı haritası) ve kayıp gelir tablosu; rezervasyonun varıştan ne kadar önce yapıldığına göre rezervasyon sayısı (çubuk) ve iptal oranı (çizgi) kombine grafiği. İptal oranı 0-6 gün önceden yapılan rezervasyonlarda %9,4 iken 180 gün ve üstünde %56,8'e çıkar. Bu sayfadaki etiketler (rezervasyon durumu, pazar segmenti, süre aralıkları) Looker Studio'da hesaplanmış alanlarla Türkçeleştirilmiştir.
 
@@ -138,6 +138,8 @@ Rapor sahibi Elif'tir. Takım üyeleri düzenleyici, bağlantıyı bilen herkes 
 
 ## Ekip ve görev dağılımı
 
+İkinci aşamanın görev dağılımı [ana README](../../README.md#team-member-contribution) dosyasındadır.
+
 | Kişi | Katkı (birinci aşama) |
 |---|---|
 | Esma | Otel rezervasyon verisi: dbt staging ve intermediate katmanları, temizlik kararları, testler, veri sözlüğü, bu README, dashboard Genel Özet sayfası |
@@ -152,4 +154,4 @@ Rapor sahibi Elif'tir. Takım üyeleri düzenleyici, bağlantıyı bilen herkes 
 - `adr` için para birimi veri setinde belirtilmemiş, Euro varsayıldı.
 - Hava durumu (sıcaklık, yağış, rüzgâr) ve havalimanı gecikmesi varış gününe ait. Rezervasyon yapılırken bilinmiyor, bu yüzden iptal ile ilişkisi nedensel değil, ilişki olarak yorumlanmalı.
 - Faro havalimanı için gecikme kayıtları seyrek.
-- `reservation_status`, `reservation_status_date` ve onlardan türeyen gelir sütunları (`realized_revenue`, `lost_revenue`) iptal sonucunu ele verir. İkinci aşamadaki tahmin modelinde kullanılmamalı.
+- `reservation_status`, `reservation_status_date` ve onlardan türeyen gelir sütunları (`realized_revenue`, `lost_revenue`) iptal sonucunu ele verir. İkinci aşamadaki tahmin modelinde kullanılmadı.

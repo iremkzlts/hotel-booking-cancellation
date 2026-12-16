@@ -1,5 +1,5 @@
 # Hotel Booking Cancellation Prediction and Analysis System
-Hotel Booking Cancellation Prediction and Analysis System YBS305 term project, Part 1 (data pipeline, dbt models and dashboard). The project studies cancellations of two Portuguese hotels (a city hotel in Lisbon and a resort hotel in the Algarve) and enriches the Kaggle Hotel Booking Demand data with daily weather and airport delay data.
+Hotel Booking Cancellation Prediction and Analysis System YBS305 term project, covering the data pipeline, dbt models and dashboard (Part 1) and the cancellation prediction model (Part 2). The project studies cancellations of two Portuguese hotels (a city hotel in Lisbon and a resort hotel in the Algarve) and enriches the Kaggle Hotel Booking Demand data with daily weather and airport delay data.
 
 **Dashboard (Looker Studio):** [https://datastudio.google.com/reporting/55dc2678-148c-459a-8ec7-e3a4e050e54b](https://datastudio.google.com/reporting/55dc2678-148c-459a-8ec7-e3a4e050e54b)
 
@@ -9,9 +9,9 @@ Hotel Booking Cancellation Prediction and Analysis System YBS305 term project, P
 
 Clean and combine three data sources with dbt (staging, intermediate, marts), test them, document them, and present the results in a dashboard.
 
-## Project Goal Part 2 (Planned)
+## Project Goal Part 2
 
-Predict whether a booking will be cancelled (is_canceled) and serve the model in a Streamlit app.
+Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. Model training is complete; evaluation, the model card and the app are in progress.
 
 ---
 
@@ -144,10 +144,11 @@ The chart shows how much ROC-AUC drops on the validation set when a column is sh
 
 ## Data Dictionaries
 
-* Hotel bookings
-* Weather
-* EUROCONTROL
-* Mart layer
+* [Hotel bookings](process/hotel_booking_cleaning/VERI_SOZLUGU.md#2-otel-rezervasyon-verisi-stg_hotel_bookings-ve-int_hotel_bookings_flagged)
+* [Weather](process/hotel_booking_cleaning/VERI_SOZLUGU.md#3-hava-durumu-verisi-stg_weather)
+* [EUROCONTROL](process/hotel_booking_cleaning/VERI_SOZLUGU.md#4-havalimanı-gecikme-verisi-stg_eurocontrol)
+* [Mart layer](process/hotel_booking_cleaning/VERI_SOZLUGU.md#5-mart-tabloları)
+* [Model table and model outputs](process/hotel_booking_cleaning/VERI_SOZLUGU.md#6-bölüm-2-model-için-notlar)
 
 ---
 
@@ -155,18 +156,35 @@ The chart shows how much ROC-AUC drops on the validation set when a column is sh
 
 * Findings describe associations, not causes.
 * Weather and airport delays are not known at booking time.
-* Rain has almost no effect on cancellation rates (City Hotel 42.0% on rainy vs 40.7% on dry days; Resort Hotel 27.7% vs 28.2%).
+* Rain has almost no effect on cancellation rates (City Hotel 40.7% on rainy vs 42.0% on dry days; Resort Hotel 28.2% vs 27.7%).
 * Days with an airport delay record are almost all City Hotel bookings, so comparisons without the hotel split are misleading.
 * "No delay record" means no EUROCONTROL data exists for that day, not that there was no delay.
 * Faro (LPFR) delay data is sparse.
 * Cancellation rates depend on duplicates: 37.1% with all rows, about 27.3% when duplicates are removed.
-* For the Part 2 model, `reservation_status`, `reservation_status_date`, `realized_revenue` and `lost_revenue` must be excluded because they reveal the outcome (data leakage).
+* The Part 2 model does not use `reservation_status`, `reservation_status_date`, `realized_revenue` or `lost_revenue` because they reveal the outcome (data leakage). All excluded columns and reasons are in the [data dictionary](process/hotel_booking_cleaning/VERI_SOZLUGU.md#6-bölüm-2-model-için-notlar).
+
+---
+
+## References
+
+* **Hotel bookings:** Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief*, 22, 41-49. https://doi.org/10.1016/j.dib.2018.11.126. File downloaded from Kaggle: https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+* **Weather:** Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/ZENODO.7970649. Data licensed under CC BY 4.0, downloaded from the Historical Weather API: https://open-meteo.com/en/docs/historical-weather-api
+* **Airport delays:** EUROCONTROL, Airport Arrival ATFM Delay Dataset. https://www.ansperformance.eu/reference/dataset/airport-arrival-atfm-delay/
 
 ---
 
 ## Team Member Contribution
 
+### Part 1
+
 * **Esma:** Hotel booking data: dbt staging and intermediate layers, cleaning decisions, tests, dbt README, dashboard page 1.
 * **Zehra:** Weather data: `stg_weather`, tests, data dictionary, dashboard page 2.
 * **İrem:** EUROCONTROL data: `stg_eurocontrol`, airport marts, data dictionary, repository management, dashboard page 3.
 * **Elif:** Mart layer (`dim_date`, `fct_bookings`, summary marts), mart data dictionary, Looker Studio report setup.
+
+### Part 2
+
+* **Esma:** Model input table (`mart_model_features`), its tests, data dictionary and documentation updates.
+* **Elif:** Model training and comparison, tuning, cross-validation, feature importance (`model/`).
+* **Zehra (in progress):** Model evaluation, decision threshold, model card.
+* **İrem (in progress):** Streamlit app, deployment, dashboard integration.
