@@ -11,7 +11,7 @@ Clean and combine three data sources with dbt (staging, intermediate, marts), te
 
 ## Project Goal Part 2
 
-Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. Model training is complete; evaluation, the model card and the app are in progress.
+Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. Model training and evaluation are complete; the app is in progress.
 
 ---
 
@@ -45,12 +45,19 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 ├── model/
 │   ├── train.py              # model training and comparison
 │   ├── tune.py               # hyperparameter search
+│   ├── evaluate.py           # threshold selection and evaluation
+│   ├── MODEL_KARTI.md        # model card
 │   ├── iptal_modeli.joblib   # selected model
 │   ├── sonuclar.csv          # comparison table
 │   ├── tahminler.csv         # validation and test probabilities
 │   ├── ayar_denemeleri.csv   # tuning trials
 │   ├── capraz_dogrulama.csv  # 5-fold cross-validation results
-│   └── degisken_onemi.*      # feature importance (table and chart)
+│   ├── degisken_onemi.*      # feature importance (table and chart)
+│   ├── esik.json             # selected decision threshold
+│   ├── esik_tablosu.csv      # metrics at each threshold
+│   ├── degerlendirme.csv     # final test results
+│   ├── kalibrasyon.csv       # predicted vs actual cancellation rates
+│   └── karmasiklik_matrisi.png # confusion matrix
 ├── dashboard/                # dashboard screenshots and dbt lineage graph
 ├── requirements.txt
 └── README.md
@@ -142,6 +149,20 @@ The chart shows how much ROC-AUC drops on the validation set when a column is sh
 
 ---
 
+## Model Evaluation (Part 2)
+
+```bash
+python model/evaluate.py
+```
+
+The decision threshold is **0.28**, the value with the highest F1 on the validation set. On the test set it catches 70.1% of cancellations (47.3% at the default 0.50), while precision falls from 69.4% to 54.8% and accuracy from 79.9% to 76.0%. On later arrivals (time check) recall is 58.2% and ROC-AUC 0.754.
+
+Purpose, data, metrics, limitations and ethics are in the [model card](model/MODEL_KARTI.md) (in Turkish).
+
+![Confusion matrix](model/karmasiklik_matrisi.png)
+
+---
+
 ## Data Dictionaries
 
 * [Hotel bookings](process/hotel_booking_cleaning/VERI_SOZLUGU.md#2-otel-rezervasyon-verisi-stg_hotel_bookings-ve-int_hotel_bookings_flagged)
@@ -186,5 +207,5 @@ The chart shows how much ROC-AUC drops on the validation set when a column is sh
 
 * **Esma:** Model input table (`mart_model_features`), its tests, data dictionary and documentation updates.
 * **Elif:** Model training and comparison, tuning, cross-validation, feature importance (`model/`).
-* **Zehra (in progress):** Model evaluation, decision threshold, model card.
+* **Zehra:** Model evaluation, decision threshold, model card.
 * **İrem (in progress):** Streamlit app, deployment, dashboard integration.
