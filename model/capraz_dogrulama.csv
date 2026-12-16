@@ -1,0 +1,6 @@
+model,roc_auc_ortalama,roc_auc_sapma
+Referans (hep iptal degil),0.5,0.0
+Lojistik regresyon,0.772,0.004
+Random forest,0.82,0.006
+Gradient boosting,0.817,0.005
+Gradient boosting (ayarli),0.822,0.006
