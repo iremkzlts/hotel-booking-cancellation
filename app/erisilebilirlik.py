@@ -11,7 +11,7 @@ DUZEN = """
 [data-testid="stColumn"]:has(h3), [data-testid="stColumn"]:has(table) {min-width: min(100%, 17rem);}
 h1, h2, h3, p, label {overflow-wrap: anywhere;}
 :is(a, button, input, [role="tab"], [role="combobox"]):focus-visible {outline: 3px solid #FFC65C !important; outline-offset: 2px;}
-.st-key-erisilebilirlik {position: fixed; top: .55rem; right: 3.2rem; z-index: 999991; width: auto;}
+.st-key-erisilebilirlik {align-items: flex-end;}
 """
 KARSITLIK = """
 .stApp, [data-testid="stHeader"], [data-testid="stPopoverBody"], [data-testid="stSidebar"] {background: #000 !important;}
