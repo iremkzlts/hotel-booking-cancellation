@@ -1,6 +1,8 @@
 # Hotel Booking Cancellation Prediction and Analysis System
 Hotel Booking Cancellation Prediction and Analysis System YBS305 term project, covering the data pipeline, dbt models and dashboard (Part 1) and the cancellation prediction model (Part 2). The project studies cancellations of two Portuguese hotels (a city hotel in Lisbon and a resort hotel in the Algarve) and enriches the Kaggle Hotel Booking Demand data with daily weather and airport delay data.
 
+**Live app (Streamlit):** https://otel-iptal-tahmini.streamlit.app
+
 **Dashboard (Looker Studio):** [https://datastudio.google.com/reporting/55dc2678-148c-459a-8ec7-e3a4e050e54b](https://datastudio.google.com/reporting/55dc2678-148c-459a-8ec7-e3a4e050e54b)
 
 ---
@@ -11,7 +13,7 @@ Clean and combine three data sources with dbt (staging, intermediate, marts), te
 
 ## Project Goal Part 2
 
-Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. Model training and evaluation are complete; the app is in progress.
+Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. The app is live at https://otel-iptal-tahmini.streamlit.app.
 
 ---
 
@@ -58,6 +60,13 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 │   ├── degerlendirme.csv     # final test results
 │   ├── kalibrasyon.csv       # predicted vs actual cancellation rates
 │   └── karmasiklik_matrisi.png # confusion matrix
+├── app/
+│   ├── app.py                # entry point and page navigation
+│   ├── erisilebilirlik.py    # accessibility menu
+│   ├── gorsel.py             # hotel illustration
+│   ├── requirements.txt      # packages used by the app
+│   └── sayfalar/             # prediction, dashboard and model results pages
+├── .streamlit/config.toml    # app theme
 ├── dashboard/                # dashboard screenshots and dbt lineage graph
 ├── requirements.txt
 └── README.md
@@ -163,6 +172,25 @@ Purpose, data, metrics, limitations and ethics are in the [model card](model/MOD
 
 ---
 
+## Streamlit App (Part 2)
+
+Live at https://otel-iptal-tahmini.streamlit.app. The app has three pages (in Turkish):
+
+* **Tahmin (prediction):** enter a booking and see its cancellation probability. The hotel has 100 windows; each dark window stands for an expected cancellation among 100 similar bookings. Example bookings and the inputs that change the prediction most are included.
+* **Dashboard:** the Looker Studio report, embedded in the app.
+* **Model sonuçları (model results):** test results, most influential inputs and the compared models.
+
+An accessibility menu offers larger text, high contrast, a plain font and reduced motion. The app loads the saved model and threshold from `model/`; it does not retrain. It is hosted on Streamlit Community Cloud and may need a moment to wake up after a quiet period.
+
+To run it locally (Python 3.12 or newer):
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```
+
+---
+
 ## Data Dictionaries
 
 * [Hotel bookings](process/hotel_booking_cleaning/VERI_SOZLUGU.md#2-otel-rezervasyon-verisi-stg_hotel_bookings-ve-int_hotel_bookings_flagged)
@@ -208,4 +236,4 @@ Purpose, data, metrics, limitations and ethics are in the [model card](model/MOD
 * **Esma:** Model input table (`mart_model_features`), its tests, data dictionary and documentation updates.
 * **Elif:** Model training and comparison, tuning, cross-validation, feature importance (`model/`).
 * **Zehra:** Model evaluation, decision threshold, model card.
-* **İrem (in progress):** Streamlit app, deployment, dashboard integration.
+* **İrem:** Streamlit app, deployment, dashboard integration.
