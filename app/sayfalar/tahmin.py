@@ -21,7 +21,7 @@ AY = {ad: i + 1 for i, ad in enumerate([
 OTEL = {"Şehir oteli (Lizbon)": "City Hotel", "Tatil oteli (Algarve)": "Resort Hotel"}
 YEMEK = {"Oda + kahvaltı": "BB", "Yarım pansiyon": "HB", "Tam pansiyon": "FB", "Yemeksiz": "SC"}
 SEGMENT = {
-    "Online seyahat acentesi": "Online TA", "Acente / tur operatörü": "Offline TA/TO",
+    "Online acente": "Online TA", "Acente / tur operatörü": "Offline TA/TO",
     "Doğrudan otelden": "Direct", "Grup": "Groups", "Kurumsal": "Corporate",
     "Ücretsiz konaklama": "Complementary", "Havayolu": "Aviation",
 }
@@ -47,7 +47,7 @@ TIPIK = {
     "stays_in_weekend_nights": 1, "stays_in_week_nights": 2, "adults": 2, "children": 0,
     "babies": 0, "is_repeated_guest": False, "previous_cancellations": 0,
     "previous_bookings_not_canceled": 0, "meal": "Oda + kahvaltı",
-    "market_segment": "Online seyahat acentesi", "distribution_channel": "Acente / tur operatörü",
+    "market_segment": "Online acente", "distribution_channel": "Acente / tur operatörü",
     "customer_type": "Bireysel", "deposit_type": "Depozito yok", "reserved_room_type": "A",
     "total_of_special_requests": 0, "adr": 98.0,
 }
@@ -65,7 +65,7 @@ ORNEKLER = {
                               "stays_in_weekend_nights": 0, "adr": 70.0},
 }
 ETIKET = {
-    "hotel": "Otel", "arrival_month": "Varış ayı", "lead_time": "Varıştan kaç gün önce yapıldı?",
+    "hotel": "Otel", "arrival_month": "Varış ayı", "lead_time": "Kaç gün önceden yapıldı?",
     "stays_in_weekend_nights": "Hafta sonu gece", "stays_in_week_nights": "Hafta içi gece",
     "adults": "Yetişkin", "children": "Çocuk", "babies": "Bebek",
     "is_repeated_guest": "Daha önce bu otelde kaldı", "previous_cancellations": "Önceki iptal sayısı",
