@@ -36,6 +36,7 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 ├── data/
 │   ├── raw/                  # original source files
 │   └── processed/            # cleaned data and mart tables (CSV)
+├── notebooks/                # data quality checks (Colab notebook)
 ├── process/
 │   ├── clean_eurocontrol.py  # EUROCONTROL cleaning script
 │   └── hotel_booking_cleaning/ # dbt project (DuckDB)
@@ -110,10 +111,10 @@ dbt docs serve
 
 ### Data Preparation Notebook (Google Colab)
 
-The data quality checks behind the dbt cleaning decisions (missing values, duplicates, invalid values, outliers) are documented in a Google Colab notebook. It reads the raw CSV directly from this repository and ends with a check that the cleaned row count matches the dbt staging model (119,208 rows).
+The data quality checks behind the dbt cleaning decisions (missing values, duplicates, invalid values, outliers) are documented in [notebooks/otel_rezervasyon_projesi_anaveriseti.ipynb](notebooks/otel_rezervasyon_projesi_anaveriseti.ipynb). It reads the raw CSV directly from this repository and ends with a check that the cleaned row count matches the dbt staging model (119,208 rows).
 
-- Notebook (Google Drive folder): https://drive.google.com/drive/folders/11qfyyOaEf_oipgr1Sr7U9jE-gKVuZ7yC
-- To run: open `otel_rezervasyon_projesi.ipynb` in Colab and choose *Runtime → Restart and run all*.
+- [Open the notebook in Colab](https://colab.research.google.com/github/iremkzlts/hotel-booking-cancellation/blob/main/notebooks/otel_rezervasyon_projesi_anaveriseti.ipynb) and choose *Runtime → Restart and run all*. No file upload is needed.
+- Team's Colab folder (Google Drive): https://drive.google.com/drive/folders/11qfyyOaEf_oipgr1Sr7U9jE-gKVuZ7yC
 
 ---
 
