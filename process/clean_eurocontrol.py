@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 # Eurocontrol ham veri klasörü
 RAW_DIR = BASE_DIR / "data" / "raw" / "eurocontrol"
 
-csv_files = list(RAW_DIR.glob("*.csv"))
+csv_files = sorted(RAW_DIR.glob("*.csv"))  # her bilgisayarda ayni sira
 
 for file in csv_files:
     print("\n" + "=" * 50)
