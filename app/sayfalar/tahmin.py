@@ -150,7 +150,7 @@ def sonucu_yaz(model, esik, secimler, olasilik):
     sol, sag = st.columns([3, 2], gap="medium")
     with sol:
         st.markdown(f"### 100 benzer rezervasyondan yaklaşık {round(olasilik * 100)} tanesi iptal olur")
-        st.markdown(f"Verideki genel ortalama: 100 rezervasyonda {ORTALAMA_IPTAL}.")
+        st.markdown(f"Genel ortalama: 100 rezervasyonda {ORTALAMA_IPTAL} (tekrarlanan kayıtlar hariç).")
         if olasilik >= esik:
             st.markdown(":orange[**İptal riski var.**] Misafire hatırlatma mesajı gönderin veya teyit isteyin.")
         else:
