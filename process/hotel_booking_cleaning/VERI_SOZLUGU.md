@@ -561,6 +561,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | `esik_tablosu.csv` | Bir karar eşiği (0,10-0,90) | Doğrulama verisinde her eşiğin ölçümleri |
 | `degerlendirme.csv` | Bir grup + eşik | Testin tamamı, otel bazında ve zaman testindeki sonuçlar |
 | `kalibrasyon.csv` | Bir olasılık aralığı | Ortalama tahmin ve gerçekleşen iptal oranı |
+| `zaman_testi.csv` | Tek satır | Ayar ve eşik dahil her seçimin geçmiş veriyle yapıldığı zaman testi (`model/zaman_testi.py`) |
 | `esik.json` | - | Seçilen karar eşiği |
 | `iptal_modeli.joblib` | - | Eğitilmiş model (ön işleme dahil) |
 
