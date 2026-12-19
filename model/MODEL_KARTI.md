@@ -67,6 +67,7 @@ Eşiği düşürmek daha çok iptal yakalar, karşılığında yanlış alarm ar
 | Zaman testi | 0,715 | 0,585 | 0,582 | 0,584 | 0,754 |
 
 - **Zaman testi:** Nisan 2017 öncesiyle eğitilip sonrasıyla sınandığında sonuçlar düşüyor. Gerçek kullanımda bu satıra yakın bir başarı beklenmelidir.
+- **Zaman testinin kontrolü:** Yukarıdaki satırda model geçmişle eğitildi, ama ayarlar ve 0,28 eşiği 2017'yi de içeren karışık bölmeyle seçilmişti. Bunun sonucu iyimser gösterip göstermediğini anlamak için bütün seçimler yalnızca Nisan 2017 öncesi veriyle tekrarlandı (`zaman_testi.py`). Aynı ayarlar bulundu, eşik 0,29 çıktı ve ROC-AUC yine 0,754 oldu (F1 0,579). Sonuç bu seçimden etkilenmemiştir.
 - **Olasılıklar:** Test verisinde modelin söylediği olasılık, gerçekleşen iptal oranına yakındır (`kalibrasyon.csv`). Örneğin %20-30 aralığında ortalama tahmin %24,6, gerçek oran %24,4.
 
 ## Sınırlılıklar
@@ -92,4 +93,5 @@ Eşiği düşürmek daha çok iptal yakalar, karşılığında yanlış alarm ar
 pip install -r requirements.txt
 python model/train.py
 python model/evaluate.py
+python model/zaman_testi.py
 ```
