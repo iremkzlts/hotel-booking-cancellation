@@ -240,7 +240,11 @@ streamlit run app/app.py
 * **Airport delays:** EUROCONTROL, Airport Arrival ATFM Delay Dataset. https://www.ansperformance.eu/reference/dataset/airport-arrival-atfm-delay/
 
 ---
+## Use of AI Tools
 
+We used Claude (Anthropic) as an assistant in Part 2 for drafting code and documentation, finding errors and checking results. The team ran the code, reviewed the changes and is responsible for the final work.
+
+---
 ## Team Member Contribution
 
 ### Part 1
