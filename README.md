@@ -56,6 +56,7 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 │   ├── train.py              # model training and comparison
 │   ├── tune.py               # hyperparameter search
 │   ├── evaluate.py           # threshold selection and evaluation
+│   ├── zaman_testi.py        # independent time check (result in zaman_testi.csv)
 │   ├── MODEL_KARTI.md        # model card
 │   ├── iptal_modeli.joblib   # selected model
 │   ├── sonuclar.csv          # comparison table
@@ -181,7 +182,7 @@ The chart shows how much ROC-AUC drops on the validation set when a column is sh
 python model/evaluate.py
 ```
 
-The decision threshold is **0.28**, the value with the highest F1 on the validation set. On the test set it catches 70.1% of cancellations (47.3% at the default 0.50), while precision falls from 69.4% to 54.8% and accuracy from 79.9% to 76.0%. On later arrivals (time check) recall is 58.2% and ROC-AUC 0.754.
+The decision threshold is **0.28**, the value with the highest F1 on the validation set. On the test set it catches 70.1% of cancellations (47.3% at the default 0.50), while precision falls from 69.4% to 54.8% and accuracy from 79.9% to 76.0%. On later arrivals (time check) recall is 58.2% and ROC-AUC 0.754. Repeating the tuning and threshold selection with pre-April 2017 data only (`model/zaman_testi.py`) gives the same ROC-AUC.
 
 Purpose, data, metrics, limitations and ethics are in the [model card](model/MODEL_KARTI.md) (in Turkish).
 
