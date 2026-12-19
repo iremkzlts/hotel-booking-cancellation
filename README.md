@@ -1,5 +1,6 @@
 # Hotel Booking Cancellation Prediction and Analysis System
-Hotel Booking Cancellation Prediction and Analysis System YBS305 term project, covering the data pipeline, dbt models and dashboard (Part 1) and the cancellation prediction model (Part 2). The project studies cancellations of two Portuguese hotels (a city hotel in Lisbon and a resort hotel in the Algarve) and enriches the Kaggle Hotel Booking Demand data with daily weather and airport delay data.
+
+YBS305 term project, covering the data pipeline, dbt models and dashboard (Part 1) and the cancellation prediction model (Part 2). The project studies cancellations of two Portuguese hotels (a city hotel in Lisbon and a resort hotel in the Algarve) and enriches the Kaggle Hotel Booking Demand data with daily weather and airport delay data.
 
 **Live app (Streamlit):** https://otel-iptal-tahmini.streamlit.app
 
@@ -14,6 +15,12 @@ Clean and combine three data sources with dbt (staging, intermediate, marts), te
 ## Project Goal Part 2
 
 Predict whether a booking will be cancelled (`is_canceled`) and serve the model in a Streamlit app. The app is live at https://otel-iptal-tahmini.streamlit.app.
+
+### Why This Problem?
+
+* **Cost to the hotel:** 37.1% of the bookings in the data were cancelled. Their total value (price x nights) is about 16.7 million EUR. Some of these rooms may have been resold, so this is not a net loss.
+* **A decision the hotel can act on:** if a risky booking is known early, the hotel can send a reminder or ask for confirmation.
+* **The data supports it:** every booking has a known outcome (`is_canceled`), so this is a binary classification problem that can be measured on past bookings.
 
 ---
 
@@ -69,6 +76,7 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 │   └── sayfalar/             # prediction, dashboard and model results pages
 ├── .streamlit/config.toml    # app theme
 ├── dashboard/                # dashboard screenshots and dbt lineage graph
+├── docs/dbt_docs.html        # dbt docs as a single page
 ├── requirements.txt
 └── README.md
 
@@ -91,7 +99,11 @@ The project has 13 models and 98 data tests (all passing).
 * 1 row with a negative adr and 1 row with adr above 1000 were removed.
 * 180 rows with zero guests were removed (119,208 bookings remain).
 * 32,238 exact duplicate rows were kept but flagged with `is_duplicate`.
-* Details are in the dbt README.
+* Details are in the [dbt README](process/hotel_booking_cleaning/README.md).
+
+### dbt Docs
+
+[docs/dbt_docs.html](docs/dbt_docs.html) contains the model and column descriptions, tests and the lineage graph. GitHub does not display HTML files: download it and open it in a browser.
 
 ---
 
@@ -123,12 +135,15 @@ The data quality checks behind the dbt cleaning decisions (missing values, dupli
 
 The Looker Studio report has four pages: General Overview, Weather and Cancellation, Airport Delay Analysis, and Booking Characteristics. Screenshots are in the `dashboard/` folder and are shown in the dbt README.
 
+**Why Looker Studio instead of Power BI?** It is free, runs in the browser, lets the whole team edit the same report, and can be shared with one link and embedded in the Streamlit app.
+
 ---
 
 ## Main Figures (Verified against dbt queries)
 
 * Total Bookings: **119,208**
 * Overall Cancellation Rate: **37.1%** (City Hotel 41.8%, Resort Hotel 27.8%)
+* Cancellation rate without duplicate rows (used by the model): **27.3%**
 * Average Daily Rate: **101.93 EUR**
 
 ---
