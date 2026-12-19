@@ -615,6 +615,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | Model tablosu (`mart_model_features`) | Esma Gül Polat |
 | Model eğitimi ve çıktıları | Elif Uyar |
 | Model değerlendirme ve model kartı | Zehra Aktaş |
+| Streamlit uygulaması ve yayına alma | İrem Kızıltaş |
 
 - **Python:** Veri işleme ve birleştirme.
 - **SQL:** Veri dönüştürme ve sorgulama.
@@ -622,6 +623,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 - **DuckDB:** Veri tabanı yönetimi ve sorgulama.
 - **Git ve GitHub:** Sürüm kontrolü ve ekip çalışması.
 - **scikit-learn:** Tahmin modelinin eğitilmesi ve ölçülmesi.
+- **Streamlit:** Tahmin uygulamasının hazırlanması ve yayına alınması.
 - **Looker Studio:** Verilerin görselleştirilmesi ve dashboard hazırlanması.
 
 ---
