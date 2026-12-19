@@ -85,13 +85,14 @@ Rapor: [https://datastudio.google.com/reporting/55dc2678-148c-459a-8ec7-e3a4e050
 Dashboard için Power BI yerine Looker Studio kullanıldı. Gerekçe: ücretsiz olması, tarayıcıdan çalışması, ekip üyelerinin aynı raporu eş zamanlı düzenleyebilmesi ve tek bağlantıyla paylaşılabilmesi.
 
 ### Veri kaynakları
-dbt ile üretilen mart tabloları (`data/processed/marts/`) CSV olarak Looker Studio'ya yüklendi ve beş ayrı veri kaynağı olarak rapora bağlandı:
+dbt ile üretilen mart tabloları (`data/processed/marts/`) CSV olarak Looker Studio'ya yüklendi ve altı ayrı veri kaynağı olarak rapora bağlandı:
 
 | Veri kaynağı | Kullanım |
 |---|---|
 | `mart_monthly_cancellations` | Genel özet: aylık ve otel bazlı iptal |
 | `mart_weather_cancellations` | Hava durumu analizi |
 | `mart_flight_delay_cancellations` | Havalimanı gecikmesi analizi |
+| `mart_airport_monthly_delay` | Aylık havalimanı gecikmesi grafiği |
 | `fct_bookings` | Detay ve ek analizler (119.208 rezervasyon) |
 | `dim_date` | Takvim boyutu |
 
@@ -102,10 +103,10 @@ dbt ile üretilen mart tabloları (`data/processed/marts/`) CSV olarak Looker St
 - Rezervasyon Özellikleri sayfasında iptal oranı doğrudan `fct_bookings` tablosundan hesaplanır: `SUM(is_canceled) / COUNT(booking_id)`.
 
 ### Rapor yapısı
-Rapor dört sayfadan oluşur. Sayfalarda **hotel**, **tarih aralığı** ve **is_duplicate** filtreleri bulunur.
+Rapor dört sayfadan oluşur. Bütün sayfalarda **otel** ve **kopya satırı** (`is_duplicate`) filtreleri, Hava Durumu dışındaki sayfalarda **tarih aralığı** filtresi de bulunur. Hava durumu özet tablosunda tarih sütunu olmadığı için o sayfada tarih filtresi yoktur.
 
 1. **Genel Özet:** toplam rezervasyon (119.208), iptal oranı (%37,1) ve ortalama günlük fiyat (101,93 €) kartları; aylara göre iptal oranı çizgi grafiği; otel bazında iptal oranı ve kaybedilen gelir (€, varsayılan para birimi) çubuk grafikleri. Rakamlar dbt sorgularıyla doğrulanmıştır.
-2. **Hava Durumu:** varış günü sıcaklık bandına (15 °C altı, 15-20, 20-25, 25 °C ve üstü) ve yağışlı/kuru güne göre iptal oranı, otel bazında. Yağışlı ve kuru günler arasındaki fark küçüktür (City Hotel: yağışlı %40,7, kuru %42,0; Resort Hotel: yağışlı %28,2, kuru %27,7).
+2. **Hava Durumu:** toplam rezervasyon (119.208) ve iptal oranı (%37,08) kartları; varış günü sıcaklık bandına (15 °C altı, 15-20, 20-25, 25 °C ve üstü) ve yağışlı/kuru güne göre iptal oranı, otel bazında. Yağışlı ve kuru günler arasındaki fark küçüktür (City Hotel: yağışlı %40,7, kuru %42,0; Resort Hotel: yağışlı %28,2, kuru %27,7).
 3. **Havalimanı Gecikmesi:** gecikme kaydı olan ve olmayan günlerde otel bazında iptal oranı, havalimanı bazında uçuş başına ortalama varış gecikmesi (dakika) ve aylık ortalama günlük toplam gecikme (dakika). Faro (LPFR) verisi seyrek olduğu için yorumlarken dikkatli olunmalıdır.
 4. **Rezervasyon Özellikleri:** toplam rezervasyon, iptal oranı, kayıp gelir (16.721.837 €) ve rezervasyonun ortalama kaç gün önceden yapıldığı (104,1 gün) kartları; rezervasyonların son durumunu gösteren halka grafik (konakladı %62,9, iptal etti %36,1, gelmedi %1,0); pazar segmentine göre rezervasyon, iptal, iptal oranı (ısı haritası) ve kayıp gelir tablosu; rezervasyonun varıştan ne kadar önce yapıldığına göre rezervasyon sayısı (çubuk) ve iptal oranı (çizgi) kombine grafiği. İptal oranı 0-6 gün önceden yapılan rezervasyonlarda %9,4 iken 180 gün ve üstünde %56,8'e çıkar. Bu sayfadaki etiketler (rezervasyon durumu, pazar segmenti, süre aralıkları) Looker Studio'da hesaplanmış alanlarla Türkçeleştirilmiştir.
 
