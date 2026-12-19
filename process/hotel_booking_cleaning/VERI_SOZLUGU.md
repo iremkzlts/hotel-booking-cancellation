@@ -36,6 +36,7 @@ hotel_bookings.csv   ──►   stg_hotel_bookings    ──►   int_hotel_boo
 weather_*.csv        ──►   stg_weather           ──────────────────────────────────┼──► fct_bookings ──► mart_monthly_cancellations
 apt_dly_*.csv        ──►   stg_eurocontrol       ──┬───────────────────────────────┘        │        ──► mart_weather_cancellations
                                                    │                                        │        ──► mart_flight_delay_cancellations
+                                                   │                                        │        ──► mart_model_features ──► tahmin modeli (model/)
                                                    │                                        └──► dim_date (arrival_date = date_day)
                                                    └──► mart_airport_delays, mart_airport_monthly_delay, mart_yearly_delays
 ```
