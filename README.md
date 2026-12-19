@@ -253,6 +253,6 @@ streamlit run app/app.py
 ### Part 2
 
 * **Esma:** Model input table (`mart_model_features`), its tests, data dictionary and documentation updates.
-* **Elif:** Model training and comparison, tuning, cross-validation, feature importance (`model/`).
+* **Elif:** Model training and comparison, tuning, cross-validation, feature importance (`model/`), hotel booking data notebook.
 * **Zehra:** Model evaluation, decision threshold, model card, independent time test, weather data notebook.
 * **İrem:** Streamlit app, deployment, dashboard integration.
