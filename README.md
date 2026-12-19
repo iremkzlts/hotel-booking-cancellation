@@ -128,6 +128,7 @@ The data quality checks behind the dbt cleaning decisions (missing values, dupli
 
 - [Open the hotel booking notebook in Colab](https://colab.research.google.com/github/iremkzlts/hotel-booking-cancellation/blob/main/notebooks/otel_rezervasyon_projesi_anaveriseti.ipynb) and choose *Runtime → Restart and run all*. No file upload is needed.
 - [Open the EUROCONTROL notebook in Colab](https://colab.research.google.com/github/iremkzlts/hotel-booking-cancellation/blob/main/notebooks/eurocontrol_veri_incelemesi.ipynb): missing values, zero delays and outliers in the Faro and Lisbon airport data (1,586 daily rows).
+- [Open the weather notebook in Colab](https://colab.research.google.com/github/iremkzlts/hotel-booking-cancellation/blob/main/notebooks/hava_durumu_veri_incelemesi.ipynb): missing days, zero and empty rainfall values, duplicates and out-of-range values in the Faro and Lisbon weather data (1,586 daily rows).
 - Team's Colab folder (Google Drive): https://drive.google.com/drive/folders/11qfyyOaEf_oipgr1Sr7U9jE-gKVuZ7yC
 
 ---
