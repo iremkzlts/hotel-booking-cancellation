@@ -12,17 +12,25 @@ iptaller = secilen["yakalanan_iptal"] + secilen["kacan_iptal"]
 toplam = iptaller + secilen["yanlis_alarm"] + secilen["dogru_kalan"]
 guven = oku("guven_araligi.csv", EK_TESTLER)
 
+# Ust baslik ortada, ana buton buyuk ve okunur lacivert yazili
+st.html("""<style>
+.ust-baslik {text-align: center; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.15; margin: 0 0 2rem;}
+.st-key-ana_buton button {min-height: 3.6rem; padding: 0.6rem 1.6rem; border-radius: 12px;}
+.st-key-ana_buton button, .st-key-ana_buton button * {color: #17264D !important; font-size: 1.2rem !important; font-weight: 700 !important;}
+</style>""")
+st.html('<h1 class="ust-baslik">Otel Rezervasyon İptali Tahmini</h1>')
+
 metin, cizim = st.columns([5, 4], gap="large", vertical_alignment="center")
 with metin:
-    st.title("Otel rezervasyonu iptal edilecek mi?")
+    st.header("Otel rezervasyonu iptal edilecek mi?")
     st.markdown(
         "Portekiz'deki iki otelin **119.208 rezervasyonunun %37'si iptal edilmiş**, bu da yaklaşık "
         "**16,7 milyon euro** kayıp gelir demek. Bu proje, rezervasyon yapıldığı anda bilinen bilgilere "
         "bakarak **iptal riskini önceden tahmin eden** bir model kurar. Otel, riskli rezervasyonlara "
         "hatırlatma gönderebilir veya teyit isteyebilir.")
-
-    if st.button("Bir rezervasyon girip tahmini deneyin →", type="primary"):
-        st.switch_page(SAYFALAR["tahmin"][0])
+    with st.container(key="ana_buton"):
+        if st.button("Tahmini dene →", type="primary"):
+            st.switch_page(SAYFALAR["tahmin"][0])
 with cizim:
     st.markdown(otel_ciz(0.37, "City Hotel"), unsafe_allow_html=True)
     st.caption("100 rezervasyondan 37'si iptal ediliyor. Işığı sönük her pencere, gelmeyen bir misafir.")
