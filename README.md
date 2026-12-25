@@ -58,13 +58,13 @@ Predict whether a booking will be cancelled (`is_canceled`) and serve the model 
 │   ├── evaluate.py           # threshold selection and evaluation
 │   ├── zaman_testi.py        # independent time check (result in zaman_testi.csv)
 │   ├── MODEL_KARTI.md        # model card
-│   ├── iptal_modeli.joblib   # selected model
+│   ├── ayarlari_kaydet.py    # writes the settings file of the saved model
+│   ├── kayitli_model/        # saved model: iptal_modeli.joblib, esik.json, ayarlar.json
 │   ├── sonuclar.csv          # comparison table
 │   ├── tahminler.csv         # validation and test probabilities
 │   ├── ayar_denemeleri.csv   # tuning trials
 │   ├── capraz_dogrulama.csv  # 5-fold cross-validation results
 │   ├── degisken_onemi.*      # feature importance (table and chart)
-│   ├── esik.json             # selected decision threshold
 │   ├── esik_tablosu.csv      # metrics at each threshold
 │   ├── degerlendirme.csv     # final test results
 │   ├── kalibrasyon.csv       # predicted vs actual cancellation rates

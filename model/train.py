@@ -4,7 +4,7 @@ Calistirma (repo ana klasorunden):
     python model/train.py
 
 Girdi : data/processed/marts/mart_model_features.csv (dbt ciktisi)
-Cikti : model/iptal_modeli.joblib   secilen model (Streamlit uygulamasi kullanir)
+Cikti : model/kayitli_model/iptal_modeli.joblib   secilen model (Streamlit uygulamasi kullanir)
         model/sonuclar.csv          modellerin karsilastirma tablosu
         model/tahminler.csv         dogrulama ve test olasiliklari (degerlendirme icin)
         model/capraz_dogrulama.csv  5 katli capraz dogrulama sonuclari
@@ -200,7 +200,7 @@ def main():
             "olasilik": modeller[secilen].predict_proba(kume[GIRDILER])[:, 1].round(4),
         }))
     pd.concat(tahminler).to_csv(KLASOR / "tahminler.csv", index=False)
-    joblib.dump(modeller[secilen], KLASOR / "iptal_modeli.joblib", compress=3)
+    joblib.dump(modeller[secilen], KLASOR / "kayitli_model" / "iptal_modeli.joblib", compress=3)
 
     print("\n" + sonuclar.to_string(index=False))
     print("\n5 katli capraz dogrulama (egitim verisi)")
