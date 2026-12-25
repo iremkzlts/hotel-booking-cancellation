@@ -1,0 +1,8 @@
+yontem,roc_auc,aciklama
+"Hep ""iptal olmaz"" (referans)",0.5,Herkese iptal etmez der. Dogrulugu yuksek gorunur ama hic iptal yakalamaz.
+Sadece kac gun onceden yapildigina bak,0.64,Erken yapilan rezervasyonu daha riskli sayar.
+Sadece pazar segmentine bak,0.619,Her segmentin gecmisteki iptal oranini tahmin olarak kullanir.
+Lojistik regresyon,0.767,Makine ogrenmesi modeli
+Random forest,0.816,Makine ogrenmesi modeli
+Gradient boosting,0.812,Makine ogrenmesi modeli
+Gradient boosting (ayarli),0.818,Makine ogrenmesi modeli

@@ -1,0 +1,21 @@
+boyut,grup,rezervasyon,iptal_orani,dogruluk,kesinlik,duyarlilik,f1,roc_auc
+Otel,City Hotel,10567,0.302,0.751,0.569,0.722,0.637,0.818
+Otel,Resort Hotel,6827,0.229,0.775,0.506,0.656,0.571,0.813
+Pazar segmenti,Corporate,863,0.134,0.867,0.513,0.172,0.258,0.734
+Pazar segmenti,Direct,2381,0.148,0.849,0.485,0.278,0.353,0.757
+Pazar segmenti,Groups,969,0.29,0.865,0.868,0.63,0.73,0.877
+Pazar segmenti,Offline TA/TO,2719,0.148,0.874,0.674,0.289,0.404,0.729
+Pazar segmenti,Online TA,10277,0.348,0.69,0.535,0.816,0.646,0.801
+Musteri tipi,Contract,629,0.159,0.878,0.689,0.42,0.522,0.811
+Musteri tipi,Transient,14323,0.299,0.737,0.544,0.738,0.627,0.812
+Musteri tipi,Transient-Party,2337,0.151,0.867,0.613,0.331,0.429,0.772
+Depozito,No Deposit,17166,0.265,0.758,0.533,0.688,0.601,0.81
+Kac gun onceden,0-6 gun,3399,0.085,0.914,0.485,0.174,0.256,0.728
+Kac gun onceden,7-29 gun,3362,0.239,0.774,0.524,0.616,0.566,0.789
+Kac gun onceden,30-89 gun,4617,0.327,0.701,0.533,0.701,0.605,0.777
+Kac gun onceden,90-179 gun,3653,0.344,0.708,0.553,0.779,0.647,0.795
+Kac gun onceden,180+ gun,2363,0.378,0.717,0.589,0.837,0.691,0.834
+Mevsim,Ilkbahar,4770,0.284,0.764,0.569,0.704,0.63,0.816
+Mevsim,Kis,3157,0.235,0.795,0.548,0.724,0.624,0.847
+Mevsim,Sonbahar,3717,0.235,0.793,0.554,0.616,0.583,0.824
+Mevsim,Yaz,5750,0.309,0.718,0.531,0.73,0.615,0.793

@@ -70,6 +70,22 @@ Eşiği düşürmek daha çok iptal yakalar, karşılığında yanlış alarm ar
 - **Zaman testinin kontrolü:** Yukarıdaki satırda model geçmişle eğitildi, ama ayarlar ve 0,28 eşiği 2017'yi de içeren karışık bölmeyle seçilmişti. Bunun sonucu iyimser gösterip göstermediğini anlamak için bütün seçimler yalnızca Nisan 2017 öncesi veriyle tekrarlandı (`zaman_testi.py`). Aynı ayarlar bulundu, eşik 0,29 çıktı ve ROC-AUC yine 0,754 oldu (F1 0,579). Sonuç bu seçimden etkilenmemiştir.
 - **Olasılıklar:** Test verisinde modelin söylediği olasılık, gerçekleşen iptal oranına yakındır (`kalibrasyon.csv`). Örneğin %20-30 aralığında ortalama tahmin %24,6, gerçek oran %24,4.
 
+## Ek testler (`ek_testler.py`)
+
+Tek bir test sonucu şanslı bir bölmeye bağlı olabilir. Bu yüzden model beş ek testten geçirildi. Sonuçlar `model/ek_testler/` klasöründedir ve canlı uygulamanın "Model ve testler" sayfasında gösterilir.
+
+| Test | Soru | Sonuç |
+|---|---|---|
+| Basit kurallarla karşılaştırma | Model, tek bir bilgiye bakan kurallardan iyi mi? | Sadece "kaç gün önceden" kuralı 0,640, sadece "pazar segmenti" kuralı 0,619 ROC-AUC alıyor. Model 0,818. |
+| Güven aralığı | Test sonucu şansa ne kadar bağlı? | Test verisi 1.000 kez yeniden örneklendi. %95 aralık: ROC-AUC 0,810-0,825, duyarlılık 0,687-0,714, F1 0,604-0,626. |
+| Model farkı testi | Seçilen model diğerlerinden gerçekten iyi mi? | Lojistik regresyondan (+0,051) ve varsayılan gradient boosting'den (+0,006) belirgin şekilde iyi. Random forest'la farkı (+0,002) belirgin değil. |
+| Farklı bölme testi | Veri farklı bölünse sonuç değişir mi? | 5 farklı rastgele bölmede ROC-AUC 0,819-0,826, F1 0,613-0,622. |
+| Segment testi | Model her müşteri grubunda çalışıyor mu? | 300'den fazla rezervasyonu olan 20 grubun hepsinde ROC-AUC 0,73'ün üstünde. |
+
+- **Random forest neden seçilmedi?** İki model istatistiksel olarak benzer. Gradient boosting doğrulama verisinde biraz önde olduğu, dosyası daha küçük ve tahmini daha hızlı olduğu için canlı uygulamada o kullanıldı.
+- **Zayıf kalan gruplar:** Son dakika (0-6 gün), kurumsal, doğrudan ve acente/tur operatörü rezervasyonlarında iptal oranı düşük (%9-15). Bu gruplarda model yine rastgeleden iyi ayırıyor (ROC-AUC 0,73-0,76), ama iptallerin ancak %17-29'unu yakalıyor. Otel bu gruplarda uyarıya daha az güvenmelidir.
+- **En iyi çalıştığı gruplar:** Grup rezervasyonları (ROC-AUC 0,877) ve 180 günden önce yapılan rezervasyonlar (0,834).
+
 ## Sınırlılıklar
 
 - Veri 2015-2017 yıllarına ve yalnızca iki otele aittir. Güncel davranışı yansıtmayabilir.
@@ -94,4 +110,5 @@ pip install -r requirements.txt
 python model/train.py
 python model/evaluate.py
 python model/zaman_testi.py
+python model/ek_testler.py
 ```
