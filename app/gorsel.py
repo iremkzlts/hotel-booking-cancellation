@@ -10,7 +10,7 @@ STIL = """<style>
 @media (min-width: 60rem) and (min-height: 34rem) {
   [data-testid="stColumn"]:has(.otel) {position: sticky; top: 4.5rem; align-self: flex-start;}
 }
-[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-primary"] p {color: #17264D !important; font-weight: 700;}
+[data-testid^="stBaseButton-primary"], [data-testid^="stBaseButton-primary"] * {color: #17264D !important; font-weight: 700;}
 .otel svg {display: block; width: 100%; height: auto; border-radius: 14px;}
 .otel .sonuk {fill: #22335F; animation: sonme .7s ease-out;}
 @keyframes sonme {from {fill: #FFC65C;}}
