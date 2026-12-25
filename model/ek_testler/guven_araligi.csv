@@ -1,0 +1,5 @@
+metrik,test_sonucu,alt_sinir,ust_sinir
+ROC-AUC,0.818,0.81,0.825
+Duyarlilik,0.701,0.687,0.714
+Kesinlik,0.548,0.536,0.561
+F1,0.615,0.604,0.626
