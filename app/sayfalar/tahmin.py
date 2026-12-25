@@ -1,17 +1,15 @@
-"""Tahmin sayfasi: rezervasyon bilgilerini alir, iptal olasiligini otel gorselinde gosterir.
+"""Tahmin sayfasi: once rezervasyon bilgileri secilir, "Hesapla" denince sonuc gosterilir.
 
-Modeli yeniden egitmez. model/ klasorundeki hazir modeli ve karar esigini okur.
+Modeli yeniden egitmez. model/kayitli_model/ klasorundeki hazir modeli ve karar esigini okur.
 """
 import json
-from pathlib import Path
-
 import joblib
 import pandas as pd
 import streamlit as st
 
 from gorsel import otel_ciz
+from ortak import KAYITLI_MODEL, gecis_butonlari
 
-MODEL_KLASORU = Path(__file__).resolve().parents[2] / "model"
 ORTALAMA_IPTAL = 27  # verideki 100 rezervasyondan kaci iptal (mart_model_features)
 
 # Ekranda gorunen Turkce ad -> modelin bildigi deger
@@ -39,7 +37,7 @@ CEVIRI = {
     "distribution_channel": KANAL, "customer_type": MUSTERI, "deposit_type": DEPOZITO,
 }
 # Verideki oda kodlari. H tipi yalnizca tatil otelinde var.
-ODALAR = {"City Hotel": list("ABCDEFG"), "Resort Hotel": list("ABCDEFGH")}
+ODALAR = list("ABCDEFGH")
 
 # Verideki tipik rezervasyon: sayilarda ortanca, seceneklerde en sik gorulen deger
 TIPIK = {
@@ -76,12 +74,27 @@ ETIKET = {
     "total_of_special_requests": "Özel istek sayısı", "adr": "Günlük fiyat (€)",
 }
 
+# Her alanin yaninda (?) isaretinde gorunen aciklama
+YARDIM = {
+    "hotel": "Lizbon'daki şehir oteli mi, Algarve'deki tatil oteli mi?",
+    "lead_time": "Rezervasyon, varış gününden kaç gün önce yapıldı? Modelin en çok baktığı bilgi.",
+    "market_segment": "Rezervasyon hangi yoldan geldi? Grup ve online acente rezervasyonları daha sık iptal ediliyor.",
+    "total_of_special_requests": "Misafirin istediği ek şeyler (yüksek kat, bebek yatağı gibi). İstek yapanlar daha az iptal ediyor.",
+    "adr": "Bir gecenin ortalama fiyatı (euro).",
+    "reserved_room_type": "Veri setinde oda tipleri harflerle kodlanmış. H tipi yalnızca tatil otelinde var.",
+    "deposit_type": "Rezervasyon sırasında depozito alındı mı?",
+    "customer_type": "Bireysel, grup veya sözleşmeli (şirket anlaşmalı) misafir.",
+    "distribution_channel": "Rezervasyonun otele ulaştığı kanal.",
+    "previous_cancellations": "Bu misafirin daha önce iptal ettiği rezervasyon sayısı.",
+    "previous_bookings_not_canceled": "Bu misafirin daha önce iptal etmeden tamamladığı rezervasyon sayısı.",
+}
+
 
 @st.cache_resource
 def modeli_yukle():
     """Model bir kez okunur, sonraki tahminlerde bellekten kullanilir."""
-    model = joblib.load(MODEL_KLASORU / "iptal_modeli.joblib")
-    esik = json.loads((MODEL_KLASORU / "esik.json").read_text(encoding="utf-8"))["esik"]
+    model = joblib.load(KAYITLI_MODEL / "iptal_modeli.joblib")
+    esik = json.loads((KAYITLI_MODEL / "esik.json").read_text(encoding="utf-8"))["esik"]
     return model, esik
 
 
@@ -93,46 +106,61 @@ def modele_cevir(secimler):
 
 
 def ornek_sec(ad):
+    """Hazir ornegin degerlerini forma yazar, eski sonucu temizler."""
     st.session_state.update(TIPIK | ORNEKLER[ad])
+    st.session_state.pop("sonuc", None)
 
 
 def sayi(alan, ad, en_az, en_cok, **ek):
-    alan.number_input(ETIKET[ad], en_az, en_cok, key=ad, **ek)
+    alan.number_input(ETIKET[ad], en_az, en_cok, key=ad, help=YARDIM.get(ad), **ek)
 
 
 def secim(alan, ad, secenekler=None):
-    alan.selectbox(ETIKET[ad], secenekler or list(CEVIRI[ad]), key=ad)
+    alan.selectbox(ETIKET[ad], secenekler or list(CEVIRI[ad]), key=ad, help=YARDIM.get(ad))
 
 
 def formu_ciz():
-    a, b = st.columns(2)
-    secim(a, "hotel")
-    sayi(b, "lead_time", 0, 730)
-    secim(a, "market_segment")
-    sayi(b, "total_of_special_requests", 0, 5)
+    """Butun bilgiler tek formda. Form, Hesapla butonuna basilana kadar tahmin yapmaz."""
+    with st.form("rezervasyon"):
+        st.markdown("**Rezervasyon**")
+        a, b, c = st.columns(3)
+        secim(a, "hotel")
+        secim(b, "arrival_month")
+        sayi(c, "lead_time", 0, 730)
+        secim(a, "market_segment")
+        secim(b, "distribution_channel")
+        secim(c, "deposit_type")
 
-    konaklama, misafir, rezervasyon = st.tabs(["Konaklama", "Misafir", "Rezervasyon"])
-    with konaklama:
-        a, b = st.columns(2)
-        secim(a, "arrival_month")
-        sayi(b, "adr", 0.0, 510.0, step=5.0)
+        st.markdown("**Konaklama**")
+        a, b, c = st.columns(3)
         sayi(a, "stays_in_week_nights", 0, 50)
         sayi(b, "stays_in_weekend_nights", 0, 20)
+        sayi(c, "adr", 0.0, 510.0, step=5.0)
         secim(a, "meal")
-        secim(b, "reserved_room_type", ODALAR[OTEL[st.session_state["hotel"]]])
-    with misafir:
+        secim(b, "reserved_room_type", ODALAR)
+        sayi(c, "total_of_special_requests", 0, 5)
+
+        st.markdown("**Misafir**")
         a, b, c = st.columns(3)
         sayi(a, "adults", 0, 10)
         sayi(b, "children", 0, 10)
         sayi(c, "babies", 0, 10)
-        a, b = st.columns(2)
-        sayi(a, "previous_cancellations", 0, 26)
-        sayi(b, "previous_bookings_not_canceled", 0, 72)
+        secim(a, "customer_type")
+        sayi(b, "previous_cancellations", 0, 26)
+        sayi(c, "previous_bookings_not_canceled", 0, 72)
         st.checkbox(ETIKET["is_repeated_guest"], key="is_repeated_guest")
-    with rezervasyon:
-        secim(st, "distribution_channel")
-        secim(st, "customer_type")
-        secim(st, "deposit_type")
+
+        return st.form_submit_button("İptal riskini hesapla", type="primary", width="stretch")
+
+
+def hata_bul(secimler):
+    if secimler["adults"] + secimler["children"] + secimler["babies"] == 0:
+        return "Tahmin için en az bir misafir girin."
+    if secimler["stays_in_week_nights"] + secimler["stays_in_weekend_nights"] == 0:
+        return "Tahmin için en az bir gece girin."
+    if secimler["hotel"].startswith("Şehir") and secimler["reserved_room_type"] == "H":
+        return "H tipi oda yalnızca tatil otelinde var. Başka bir oda tipi seçin."
+    return None
 
 
 def etkileri_bul(model, secimler, olasilik):
@@ -147,19 +175,26 @@ def etkileri_bul(model, secimler, olasilik):
 
 
 def sonucu_yaz(model, esik, secimler, olasilik):
-    sol, sag = st.columns([3, 2], gap="medium")
-    with sol:
-        st.markdown(f"### 100 benzer rezervasyondan yaklaşık {round(olasilik * 100)} tanesi iptal olur")
-        st.markdown(f"Genel ortalama: 100 rezervasyonda {ORTALAMA_IPTAL} (tekrarlanan kayıtlar hariç).")
-        if olasilik >= esik:
+    st.subheader("Sonuç")
+    cizim, metin = st.columns([3, 2], gap="large")
+    with cizim:
+        st.markdown(otel_ciz(olasilik, OTEL[secimler["hotel"]]), unsafe_allow_html=True)
+        st.caption("Her pencere bu rezervasyona benzeyen bir rezervasyon. Işığı sönen pencereler, "
+                   "modelin iptal beklediği rezervasyonlar.")
+    with metin:
+        riskli = olasilik >= esik
+        st.metric("İptal olasılığı", f"%{olasilik * 100:.0f}",
+                  f"Ortalama: %{ORTALAMA_IPTAL}", delta_color="off", delta_arrow="off")
+        if riskli:
             st.markdown(":orange[**İptal riski var.**] Misafire hatırlatma mesajı gönderin veya teyit isteyin.")
         else:
             st.markdown(":green[**İptal riski düşük.**] Ek bir işlem gerekmiyor.")
-    with sag:
+        st.caption(f"Model, olasılık %{esik * 100:.0f} ve üstündeyse uyarı verir. Bu eşik, iptallerin "
+                   "çoğunu yakalamak için seçildi.")
+
         st.markdown("**Bu tahmini en çok ne değiştiriyor?**")
-        etkiler = etkileri_bul(model, secimler, olasilik)
         satirlar = []
-        for ad, fark in etkiler:
+        for ad, fark in etkileri_bul(model, secimler, olasilik):
             deger = secimler[ad]
             if isinstance(deger, bool):
                 deger = "evet" if deger else "hayır"
@@ -169,34 +204,36 @@ def sonucu_yaz(model, esik, secimler, olasilik):
             satirlar.append(f":{renk}[**{fark:+.0f} puan**] {ETIKET[ad].split(' (')[0].rstrip('?')}: {deger}")
         if satirlar:
             st.markdown("  \n".join(satirlar))
-            st.caption("Tipik rezervasyona göre fark. İlişki gösterir, neden değildir.")
+            st.caption("Tipik bir rezervasyona göre fark. İlişki gösterir, iptalin nedeni olduğunu kanıtlamaz.")
         else:
-            st.markdown("Bilgiler tipik rezervasyona çok yakın. Bir değeri değiştirip etkisini görün.")
-    st.caption(f"Model, olasılık %{esik * 100:.0f} ve üstündeyse uyarı verir. Bu bir tahmindir, "
-               "rezervasyon yalnızca buna bakılarak reddedilmemelidir.")
+            st.markdown("Bilgiler tipik bir rezervasyona çok yakın. Bir değeri değiştirip etkisini görün.")
+    st.info("Bu bir tahmindir. Rezervasyon yalnızca buna bakılarak reddedilmemeli veya farklı fiyatlandırılmamalıdır.")
 
 
 for ad, deger in TIPIK.items():
     st.session_state.setdefault(ad, deger)
 model, esik = modeli_yukle()
 
-st.title("Bu misafir gelecek mi?")
-st.write("Her pencere, sizinkine benzeyen bir rezervasyon. Bilgileri değiştirin: ışığı sönen "
-         "pencereler, modelin iptal beklediği rezervasyonlardır.")
+st.title("Bu rezervasyon iptal edilir mi?")
+st.markdown("**1.** Rezervasyon bilgilerini seçin veya hazır bir örnekle başlayın. "
+            "**2.** *İptal riskini hesapla* butonuna basın. **3.** Sonuç formun altında görünür.")
+st.caption("Hazır örnekler")
 for sutun, ad in zip(st.columns(len(ORNEKLER)), ORNEKLER):
     sutun.button(ad, on_click=ornek_sec, args=(ad,), width="stretch")
 
-sonuc_alani, form_alani = st.columns([5, 3], gap="large")
-with form_alani:
-    formu_ciz()
-
-secimler = {ad: st.session_state[ad] for ad in TIPIK}
-with sonuc_alani:
-    if secimler["adults"] + secimler["children"] + secimler["babies"] == 0:
-        st.warning("Tahmin için en az bir misafir girin.")
-    elif secimler["stays_in_week_nights"] + secimler["stays_in_weekend_nights"] == 0:
-        st.warning("Tahmin için en az bir gece girin.")
+if formu_ciz():
+    secimler = {ad: st.session_state[ad] for ad in TIPIK}
+    hata = hata_bul(secimler)
+    if hata:
+        st.session_state.pop("sonuc", None)
+        st.warning(hata)
     else:
         olasilik = float(model.predict_proba(pd.DataFrame([modele_cevir(secimler)]))[0, 1])
-        st.markdown(otel_ciz(olasilik, OTEL[secimler["hotel"]]), unsafe_allow_html=True)
-        sonucu_yaz(model, esik, secimler, olasilik)
+        st.session_state["sonuc"] = (secimler, olasilik)
+
+if "sonuc" in st.session_state:
+    sonucu_yaz(model, esik, *st.session_state["sonuc"])
+else:
+    st.caption("Sonuç burada görünecek.")
+
+gecis_butonlari("model", "dashboard", "ana")

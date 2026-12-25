@@ -4,7 +4,7 @@ Calistirma (repo ana klasorunden, once train.py calismis olmali):
     python model/evaluate.py
 
 Girdi : model/tahminler.csv (train.py ciktisi), mart_model_features.csv (otel bilgisi icin)
-Cikti : model/esik.json                 secilen karar esigi (uygulama bunu kullanir)
+Cikti : model/kayitli_model/esik.json                 secilen karar esigi (uygulama bunu kullanir)
         model/esik_tablosu.csv          her esikteki olcumler (dogrulama verisi)
         model/degerlendirme.csv         test sonuclari: 0,5 esigi, secilen esik ve otel bazinda
         model/kalibrasyon.csv           soylenen olasilik gercekle uyusuyor mu?
@@ -95,7 +95,7 @@ def main():
     tablo = pd.DataFrame([{"esik": e, **olcumler(dogrulama, e)} for e in esikler])
     secilen = float(tablo.loc[tablo["f1"].idxmax(), "esik"])
     tablo.round(3).to_csv(KLASOR / "esik_tablosu.csv", index=False)
-    (KLASOR / "esik.json").write_text(json.dumps({"esik": secilen}), encoding="utf-8")
+    (KLASOR / "kayitli_model" / "esik.json").write_text(json.dumps({"esik": secilen}), encoding="utf-8")
 
     # 2) Secilen esigi TEST verisinde olc (test, esik seciminde kullanilmadi)
     satirlar = [

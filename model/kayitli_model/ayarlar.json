@@ -1,0 +1,181 @@
+{
+  "model": "HistGradientBoostingClassifier (scikit-learn Pipeline: on isleme + model)",
+  "hedef": "is_canceled (1 = iptal edildi, 0 = iptal edilmedi)",
+  "karar_esigi": 0.28,
+  "karar_kurali": "predict_proba(...)[:, 1] >= 0.28 ise 'iptal riski var'",
+  "model_ayarlari": {
+    "learning_rate": 0.03,
+    "max_iter": 200,
+    "max_leaf_nodes": 127,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1,
+    "random_state": 42
+  },
+  "girdiler": {
+    "sayisal": {
+      "arrival_month": {
+        "aciklama": "Varis ayi (1-12)",
+        "egitim_ortalamasi": 6.4674,
+        "egitim_standart_sapmasi": 3.0945
+      },
+      "lead_time": {
+        "aciklama": "Rezervasyon varistan kac gun once yapildi",
+        "egitim_ortalamasi": 79.3286,
+        "egitim_standart_sapmasi": 85.6023
+      },
+      "stays_in_weekend_nights": {
+        "aciklama": "Hafta sonu gece sayisi",
+        "egitim_ortalamasi": 0.9993,
+        "egitim_standart_sapmasi": 1.0287
+      },
+      "stays_in_week_nights": {
+        "aciklama": "Hafta ici gece sayisi",
+        "egitim_ortalamasi": 2.6187,
+        "egitim_standart_sapmasi": 2.0298
+      },
+      "adults": {
+        "aciklama": "Yetiskin sayisi",
+        "egitim_ortalamasi": 1.8818,
+        "egitim_standart_sapmasi": 0.651
+      },
+      "children": {
+        "aciklama": "Cocuk sayisi",
+        "egitim_ortalamasi": 0.1407,
+        "egitim_standart_sapmasi": 0.4586
+      },
+      "babies": {
+        "aciklama": "Bebek sayisi",
+        "egitim_ortalamasi": 0.0107,
+        "egitim_standart_sapmasi": 0.118
+      },
+      "is_repeated_guest": {
+        "aciklama": "Daha once bu otelde kaldi mi (0/1)",
+        "egitim_ortalamasi": 0.038,
+        "egitim_standart_sapmasi": 0.1911
+      },
+      "previous_cancellations": {
+        "aciklama": "Onceki iptal sayisi",
+        "egitim_ortalamasi": 0.03,
+        "egitim_standart_sapmasi": 0.3674
+      },
+      "previous_bookings_not_canceled": {
+        "aciklama": "Iptal edilmeyen onceki rezervasyon sayisi",
+        "egitim_ortalamasi": 0.1789,
+        "egitim_standart_sapmasi": 1.6696
+      },
+      "total_of_special_requests": {
+        "aciklama": "Ozel istek sayisi",
+        "egitim_ortalamasi": 0.6999,
+        "egitim_standart_sapmasi": 0.8336
+      },
+      "adr": {
+        "aciklama": "Gunluk ortalama fiyat (EUR)",
+        "egitim_ortalamasi": 107.014,
+        "egitim_standart_sapmasi": 51.9982
+      }
+    },
+    "kategorik": {
+      "hotel": {
+        "aciklama": "Otel tipi",
+        "gecerli_degerler": [
+          "City Hotel",
+          "Resort Hotel"
+        ]
+      },
+      "meal": {
+        "aciklama": "Yemek paketi",
+        "gecerli_degerler": [
+          "BB",
+          "FB",
+          "HB",
+          "SC",
+          "Undefined"
+        ]
+      },
+      "market_segment": {
+        "aciklama": "Pazar segmenti",
+        "gecerli_degerler": [
+          "Aviation",
+          "Complementary",
+          "Corporate",
+          "Direct",
+          "Groups",
+          "Offline TA/TO",
+          "Online TA",
+          "Undefined"
+        ]
+      },
+      "distribution_channel": {
+        "aciklama": "Dagitim kanali",
+        "gecerli_degerler": [
+          "Corporate",
+          "Direct",
+          "GDS",
+          "TA/TO",
+          "Undefined"
+        ]
+      },
+      "customer_type": {
+        "aciklama": "Musteri tipi",
+        "gecerli_degerler": [
+          "Contract",
+          "Group",
+          "Transient",
+          "Transient-Party"
+        ]
+      },
+      "deposit_type": {
+        "aciklama": "Depozito tipi",
+        "gecerli_degerler": [
+          "No Deposit",
+          "Non Refund",
+          "Refundable"
+        ]
+      },
+      "reserved_room_type": {
+        "aciklama": "Oda tipi kodu",
+        "gecerli_degerler": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "L"
+        ]
+      }
+    }
+  },
+  "on_isleme": {
+    "sayisal": "StandardScaler (egitim ortalamasi ve sapmasi ile olcekleme)",
+    "kategorik": "OneHotEncoder(handle_unknown='ignore'): listede olmayan deger hata vermez, sifir sayilir"
+  },
+  "egitim_verisi": "mart_model_features (dbt), tekrarlanan kayitlar cikarilmis 86.970 rezervasyon, %60'i egitimde",
+  "surumler": {
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "ornek_girdi": {
+    "hotel": "City Hotel",
+    "arrival_month": 7,
+    "lead_time": 49,
+    "stays_in_weekend_nights": 1,
+    "stays_in_week_nights": 2,
+    "adults": 2,
+    "children": 0,
+    "babies": 0,
+    "is_repeated_guest": 0,
+    "previous_cancellations": 0,
+    "previous_bookings_not_canceled": 0,
+    "meal": "BB",
+    "market_segment": "Online TA",
+    "distribution_channel": "TA/TO",
+    "customer_type": "Transient",
+    "deposit_type": "No Deposit",
+    "reserved_room_type": "A",
+    "total_of_special_requests": 0,
+    "adr": 98.0
+  }
+}
