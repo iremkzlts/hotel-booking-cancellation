@@ -2,7 +2,7 @@
 import streamlit as st
 
 from gorsel import otel_ciz
-from ortak import EK_TESTLER, REPO, SAYFALAR, binlik, ondalik, oku, yuzde
+from ortak import EK_TESTLER, HUGGING_FACE, REPO, SAYFALAR, binlik, ondalik, oku, yuzde
 
 sonuclar = oku("sonuclar.csv")
 test = sonuclar.query("kume == 'test'").set_index("model")
@@ -96,5 +96,5 @@ for sutun, hedef, metin in [
         st.page_link(SAYFALAR[hedef][0], label=f"{SAYFALAR[hedef][1]} →")
         st.caption(metin)
 
-st.caption(f"Kaynak kod, model kartı ve veri sözlüğü: [GitHub]({REPO}) · "
+st.caption(f"Kaynak kod, model kartı ve veri sözlüğü: [GitHub]({REPO}) · Model dosyası: [Hugging Face]({HUGGING_FACE}) · "
            "YBS305 İş Zekâsı ve Veri Madenciliği dönem projesi · Esma, Elif, Zehra, İrem")

@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from ortak import EK_TESTLER, MODEL_KLASORU, REPO, binlik, gecis_butonlari, ondalik, oku, yuzde
+from ortak import EK_TESTLER, HUGGING_FACE, MODEL_KLASORU, REPO, binlik, gecis_butonlari, ondalik, oku, yuzde
 
 SARI, MAVI, GRI = "#FFC65C", "#8FB3FF", "#7488C0"
 MODEL_ADI = {
@@ -244,5 +244,8 @@ with sag:
         "rezervasyonları daha riskli, **özel istekte** bulunan misafirler daha az iptal ediyor.\n\n"
         "Bu sonuçlar bir **ilişki** gösterir, iptalin nedenini kanıtlamaz.")
 
-st.link_button("Model kartını oku (amaç, veri, sınırlılıklar, etik)", f"{REPO}/blob/main/model/MODEL_KARTI.md")
+sol, sag = st.columns(2)
+sol.link_button("Model kartını oku (amaç, veri, sınırlılıklar, etik)", f"{REPO}/blob/main/model/MODEL_KARTI.md",
+                 width="stretch")
+sag.link_button("Modeli Hugging Face'te gör ve indir", HUGGING_FACE, width="stretch")
 gecis_butonlari("tahmin", "dashboard", "ana")

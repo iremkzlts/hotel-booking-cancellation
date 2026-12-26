@@ -9,6 +9,7 @@ MODEL_KLASORU = KOK / "model"
 KAYITLI_MODEL = MODEL_KLASORU / "kayitli_model"
 EK_TESTLER = MODEL_KLASORU / "ek_testler"
 REPO = "https://github.com/iremkzlts/hotel-booking-cancellation"
+HUGGING_FACE = "https://huggingface.co/ElifUyr/otel-iptal-tahmini"
 
 SAYFALAR = {
     "ana": ("sayfalar/ana_sayfa.py", "Proje hakkında"),
