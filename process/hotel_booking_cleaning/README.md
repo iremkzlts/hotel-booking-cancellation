@@ -67,7 +67,33 @@ Satır sayısı: 119.390 ham satırdan 1 negatif fiyatlı, 180 misafirsiz ve 1 u
 
 ## Testler
 
-`dbt test` ile çalışır, projede toplam **98 test** vardır ve hepsi geçer. Otel verisi için başlıca testler: `booking_id` benzersiz ve dolu, `hotel` iki değerden biri, `is_canceled` 0 veya 1 ve dolu, `arrival_date` dolu, negatif fiyat yok, misafirsiz rezervasyon yok. Hava durumu, Eurocontrol ve mart modellerinin testleri kendi şema dosyalarındadır. Ham veri kaynakları `models/staging/_sources.yml` içinde tanımlıdır ve kaynak düzeyinde 11 test içerir. 
+`dbt build` ile çalışır, projede toplam **110 test** vardır ve hepsi geçer. Testler iki gruba ayrılır.
+
+**Yapı testleri** (şema dosyalarında, 91 test): Bir sütunun dolu, benzersiz veya izin verilen değerlerden biri olduğunu kontrol eder. Örneğin `booking_id` benzersiz ve dolu, `hotel` iki değerden biri, `is_canceled` 0 veya 1. Ham veri kaynakları `models/staging/_sources.yml` içinde tanımlıdır ve kaynak düzeyinde 11 test içerir.
+
+**İş kuralı ve tutarlılık testleri** (`tests/` klasöründe, 19 test): Tek sütuna değil, verinin anlamına ve tablolar arasındaki ilişkiye bakar. Her dosyanın başında neyi neden kontrol ettiği yazar.
+
+| Test | Neyi kontrol eder? |
+|---|---|
+| `is_kurali_iptal_durumu_tutarli` | İptal bayrağı, rezervasyonun son durumuyla (iptal / gelmedi) çelişmiyor |
+| `is_kurali_gece_ve_misafir_toplami` | Toplam gece ve toplam misafir, kaynak sütunların toplamına eşit |
+| `is_kurali_gelir_hesabi` | Gelir = fiyat × gece; gerçekleşen + kayıp gelir = toplam gelir (dashboard'daki 16,7 milyon euro) |
+| `birlestirme_satir_cogaltmiyor` | Hava durumu ve uçuş verisi eklenirken satır çoğalmıyor, kaybolmuyor |
+| `hava_ve_ucus_verisi_her_rezervasyonda` | Her varış günü için hava durumu ve uçuş kaydı var |
+| `takvim_tum_varis_gunlerini_kapsiyor` | Takvim tablosu bütün varış günlerini içeriyor |
+| `ozet_tablolar_toplamla_tutarli` | Dashboard'un üç özet tablosunun toplamı ana tabloyla aynı |
+| `kopya_isareti_tutarli` | Kopya işareti ile kopya sıra numarası çelişmiyor |
+| `oda_degisikligi_isareti_dogru` | Farklı oda verilen rezervasyonlar doğru işaretlenmiş |
+| `model_tablosunda_sizinti_yok` | Model tablosunda sonucu ele veren veya rezervasyon anında bilinmeyen sütun yok |
+| `model_features_satir_sayisi` | Model tablosu, kopyasız rezervasyon sayısıyla aynı |
+| `model_iptal_orani_beklenen_aralikta` | Uyarı: model tablosunda iptal oranı %20-35 arasında (veri değişirse model yeniden eğitilmeli) |
+| `eurocontrol_geciken_ucus_toplami_asmaz` | Geciken uçuş sayısı toplam uçuşu geçmiyor |
+| `weather_sicaklik_mantikli`, `weather_tekrar_eden_gun_yok` | En düşük sıcaklık en yüksekten büyük değil; her şehir ve gün bir kez var |
+| `adr_negatif_olmamali`, `misafirsiz_olmamali`, `mart_negatif_gelir_olmamali`, `mart_iptal_orani_gecerli` | Temizleme kuralları sonraki tablolarda da korunuyor |
+
+Testlerin hatayı gerçekten yakaladığı bilerek bozulmuş veriyle denendi: model tablosuna bir girdi sütunu adı eklendiğinde sızıntı testi, fiyat 1 euro artırıldığında gelir testi, bir otel iki kez eşleştirildiğinde birleştirme testi başarısız oluyor.
+
+dbt testlerine ek olarak model ve uygulama için `tests/` (repo ana klasörü) altında 40 Python testi vardır. İkisi de her değişiklikte GitHub Actions ile otomatik çalışır.
 
 ## Belgeler
 
