@@ -192,6 +192,7 @@ if ek["segment_testi"] is not None:
     boyut = st.segmented_control("Grup türü", list(dict.fromkeys(s["boyut"])), default="Pazar segmenti",
                                  key="segment_boyut") or "Pazar segmenti"
     parca = s[s["boyut"] == boyut]
+    parca = parca.assign(iptal_orani=parca["iptal_orani"].map(lambda o: yuzde(o, 1)))
     sol, sag = st.columns(2, gap="large")
     with sol:
         st.altair_chart(cubuk(parca, "roc_auc", "grup", "ROC-AUC", MAVI, 40 * len(parca) + 30), width="stretch")
@@ -199,7 +200,7 @@ if ek["segment_testi"] is not None:
         st.dataframe(parca[["grup", "rezervasyon", "iptal_orani", "duyarlilik", "kesinlik"]], hide_index=True,
                      width="stretch", column_config={
                          "grup": "Grup", "rezervasyon": "Rezervasyon",
-                         "iptal_orani": st.column_config.NumberColumn("İptal oranı", format="percent"),
+                         "iptal_orani": "İptal oranı",
                          "duyarlilik": METRIKLER["duyarlilik"], "kesinlik": METRIKLER["kesinlik"]})
     st.caption("Model her grupta rastgele tahminden (0,5) belirgin şekilde iyi. Son dakika ve kurumsal rezervasyonlarda "
                "iptal az olduğu için yakalanan iptal oranı daha düşük. 300'den az rezervasyonu olan gruplar gösterilmedi.")
@@ -209,7 +210,8 @@ if ek["tohum_testi"] is not None or ek["guven_araligi"] is not None:
     if ek["guven_araligi"] is not None:
         with sol:
             st.subheader("Sonuç şansa bağlı mı?")
-            st.dataframe(ek["guven_araligi"], hide_index=True, width="stretch", column_config={
+            guven = ek["guven_araligi"].replace({"metrik": {"Duyarlilik": "Duyarlılık"}})
+            st.dataframe(guven, hide_index=True, width="stretch", column_config={
                 "metrik": "Metrik", "test_sonucu": st.column_config.NumberColumn("Test sonucu", format="%.3f"),
                 "alt_sinir": st.column_config.NumberColumn("%95 alt sınır", format="%.3f"),
                 "ust_sinir": st.column_config.NumberColumn("%95 üst sınır", format="%.3f")})
