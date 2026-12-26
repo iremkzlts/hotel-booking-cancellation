@@ -1,0 +1,29 @@
+# Her push ve pull request'te dbt testlerini ve Python testlerini otomatik calistirir.
+# Sonuc GitHub'da "Actions" sekmesinde ve commit'in yanindaki isarette gorunur.
+name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt -r app/requirements.txt
+
+      - name: dbt modelleri ve testleri
+        working-directory: process/hotel_booking_cleaning
+        run: dbt build --profiles-dir .
+
+      - name: Veri, model ve uygulama testleri (pytest)
+        run: python -m pytest tests -v
