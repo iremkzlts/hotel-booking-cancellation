@@ -59,7 +59,7 @@ st.markdown(aciklama)
 st.subheader("Proje nasıl kuruldu?")
 ADIMLAR = [
     ("Veri", "Otel rezervasyonları (Kaggle), hava durumu (Open-Meteo) ve havalimanı gecikmesi (EUROCONTROL)."),
-    ("dbt ile temizleme", "Ham veri staging, intermediate ve mart katmanlarında temizlendi. 13 model, 98 test."),
+    ("dbt ile temizleme", "Ham veri staging, intermediate ve mart katmanlarında temizlendi. 13 model, 110 test."),
     ("Dashboard", "Looker Studio'da 4 sayfalık rapor: iptallerin otele, aya, havaya ve gecikmeye göre dağılımı."),
     ("Model", "4 yöntem karşılaştırıldı, en iyisi seçildi ve 10 farklı testle sınandı."),
     ("Canlı uygulama", "Model Streamlit ile yayında. Herkes bir rezervasyon girip tahmin alabilir."),

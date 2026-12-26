@@ -344,7 +344,7 @@ Sütun adları kaynak verideki biçimiyle (büyük harf) korunmuştur.
 | Kaynak modeller | `int_hotel_bookings_flagged`, `stg_weather`, `stg_eurocontrol` |
 | Birleştirme anahtarı | Otel + varış tarihi (`hotel`, `arrival_date`) |
 | Tarih aralığı | 2015-07-01 ile 2017-08-31 (793 gün) |
-| Testler | `_marts.yml`, `_marts_ozet.yml`, `_marts_ucus.yml`, `_marts_model.yml` ve `tests/` klasöründeki 3 özel test |
+| Testler | `_marts.yml`, `_marts_ozet.yml`, `_marts_ucus.yml`, `_marts_model.yml` ve `tests/` klasöründeki iş kuralı testleri (liste: [README](README.md#testler)) |
 
 ### Tablolar
 
@@ -549,7 +549,7 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 
 ### Model çıktıları
 
-`model/train.py`, `model/tune.py` ve `model/evaluate.py` bu dosyaları `model/` klasörüne yazar.
+`model/train.py`, `model/tune.py` ve `model/evaluate.py` bu dosyaları `model/` klasörüne yazar. Kayıtlı model ve ayarları `model/kayitli_model/`, ek test sonuçları `model/ek_testler/` klasöründedir.
 
 | Dosya | Bir satır = | İçerik |
 |---|---|---|
@@ -562,8 +562,14 @@ Her satır bir takvim günü. Rezervasyonlardaki en erken ve en geç varış tar
 | `degerlendirme.csv` | Bir grup + eşik | Testin tamamı, otel bazında ve zaman testindeki sonuçlar |
 | `kalibrasyon.csv` | Bir olasılık aralığı | Ortalama tahmin ve gerçekleşen iptal oranı |
 | `zaman_testi.csv` | Tek satır | Ayar ve eşik dahil her seçimin geçmiş veriyle yapıldığı zaman testi (`model/zaman_testi.py`) |
-| `esik.json` | - | Seçilen karar eşiği |
-| `iptal_modeli.joblib` | - | Eğitilmiş model (ön işleme dahil) |
+| `kayitli_model/esik.json` | - | Seçilen karar eşiği |
+| `kayitli_model/iptal_modeli.joblib` | - | Eğitilmiş model (ön işleme dahil). Hugging Face'te de yayında |
+| `kayitli_model/ayarlar.json` | - | Girdiler, geçerli kategori değerleri, model ayarları, eşik, sürümler ve örnek girdi (`model/ayarlari_kaydet.py`) |
+| `ek_testler/referanslar.csv` | Bir yöntem | Model ile tek bilgiye bakan basit kuralların ROC-AUC karşılaştırması |
+| `ek_testler/guven_araligi.csv` | Bir metrik | 1.000 kez yeniden örneklemeyle %95 güven aralığı |
+| `ek_testler/model_farki.csv` | Bir model | Seçilen modelle aradaki ROC-AUC farkı ve güven aralığı |
+| `ek_testler/tohum_testi.csv` | Bir rastgele bölme | 5 farklı bölmede yeniden eğitilen modelin sonuçları |
+| `ek_testler/segment_testi.csv` | Bir müşteri grubu | Otel, segment, müşteri tipi, depozito, süre ve mevsim gruplarında ayrı sonuçlar |
 
 **`tahminler.csv` sütunları**
 
